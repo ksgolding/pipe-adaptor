@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-labelledby="title desc">
+  <title id="title">Pipe adaptor outside dimensions</title>
+  <desc id="desc">A smaller straight upper end connects through a taper to a larger straight lower end. Diameter arrows span the outside edges. Heights label each straight end and the transition. The inside bore is not shown.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#263f59"/></marker>
+  </defs>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#172d43">
+    <text fill="white" x="36" y="40" font-size="25" font-weight="700">Measure the outside. Choose the fit separately.</text>
+    <text fill="white" x="36" y="69" font-size="16">Outside profile - lead-ins omitted - not to scale - dimensions in mm</text>
+    <path d="M 340 150 L 520 150 L 520 245 L 610 370 L 610 465 L 250 465 L 250 370 L 340 245 Z" fill="#cce7ee" stroke="#17647b" stroke-width="3"/>
+    <path d="M 430 135 V 480" stroke="#688599" stroke-dasharray="6 6"/>
+    <path d="M 340 245 H 520 M 250 370 H 610" stroke="#688599" stroke-dasharray="5 5"/>
+    <g stroke="#263f59" fill="none" stroke-width="1.5">
+      <path d="M 340 118 H 520" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+      <path d="M 340 127 V 145 M 520 127 V 145"/>
+      <path d="M 250 500 H 610" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+      <path d="M 250 475 V 492 M 610 475 V 492"/>
+      <path d="M 655 155 V 240 M 655 253 V 362 M 655 378 V 460" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+      <path d="M 530 150 H 665 M 530 245 H 665 M 620 370 H 665 M 620 465 H 665" stroke="#8aa1b0"/>
+    </g>
+    <text fill="white" x="430" y="106" font-size="19" text-anchor="middle">Smaller calculated OD</text>
+    <text fill="white" x="430" y="533" font-size="19" text-anchor="middle">Larger calculated OD</text>
+    <text fill="white" x="682" y="201" font-size="19">Upper end engagement</text>
+    <text fill="white" x="682" y="302" font-size="19">Transition height</text>
+    <text fill="white" x="682" y="329" font-size="15">Automatic or explicit length</text>
+    <text fill="white" x="682" y="424" font-size="19">Lower end engagement</text>
+    <text fill="white" x="44" y="203" font-size="18" font-weight="600">Smaller end</text>
+    <text fill="white" x="44" y="421" font-size="18" font-weight="600">Larger end</text>
+  </g>
+</svg>
