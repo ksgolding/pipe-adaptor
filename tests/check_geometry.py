@@ -60,6 +60,29 @@ PRESETS = {
 
 
 ALL_PRESETS = dict(PRESETS['source'], **PRESETS['destination'])
+# Milwaukee published hose/adapter references; no exact mating ID/OD is established.
+MILWAUKEE_PRESETS = {
+    "milwaukee_0880": 31.75,
+    "milwaukee_0960": 31.75,
+    "milwaukee_0970": 31.75,
+    "milwaukee_0910": 47.625,
+    "milwaukee_0920": 47.625,
+    "milwaukee_0930": 63.5,
+    "milwaukee_2831_1875": 47.625,
+    "milwaukee_2648_125": 31.75,
+    "milwaukee_2648_1875": 47.625,
+    "milwaukee_2648_250": 63.5,
+    "milwaukee_2837_125": 31.75,
+    "milwaukee_2837_1875": 47.625,
+    "milwaukee_2837_250": 63.5,
+}
+ALL_PRESETS.update(MILWAUKEE_PRESETS)
+KREG_PRESETS = {
+    "kreg_kptedge100b_125": 31.75,
+    "kreg_kptwdv026b_125": 31.75,
+    "kreg_kptwdv026b_36": 36,
+}
+ALL_PRESETS.update(KREG_PRESETS)
 PRESETS = {'source': ALL_PRESETS, 'destination': ALL_PRESETS}
 
 
@@ -290,6 +313,9 @@ def main():
         dict(sourceModel='pvc_sch40_4', sourceFit='inside', sourcePresetAdjustment=20),
         dict(destinationModel='pvc_sch40_4', destinationFit='over', destinationPresetAdjustment=-20),
     ]
+    # Nominal-only Milwaukee and Kreg presets must reject either fit in strict mode.
+    for end, model, fit in itertools.product(('source', 'destination'), dict(MILWAUKEE_PRESETS, **KREG_PRESETS), ('inside', 'over')):
+        invalid.append({end+'Model': model, end+'Fit': fit, 'allowNominalFallback': False})
     with tempfile.TemporaryDirectory(prefix='pipe-adaptor-tests-') as directory:
         # Verify OpenSCAD actually exposes both catalogs as Customizer dropdowns.
         params = Path(directory)/'ui.param'
@@ -298,7 +324,7 @@ def main():
         assert result.returncode == 0 and 'ERROR:' not in result.stderr, result.stderr
         fields = {p['name']: p for p in json.loads(params.read_text())['parameters']}
         suffixes = ['Model', 'Fit', 'InnerDiameter', 'OuterDiameter', 'Length', 'Clearance', 'PresetAdjustment']
-        for end, group in [('source', 'Source (flow from)'), ('destination', 'Destination (flow to)')]:
+        for end, group in [('source', 'Source'), ('destination', 'Destination')]:
             controls = [p['name'] for p in fields.values() if p['group'] == group]
             assert controls == [end+suffix for suffix in suffixes], controls
             field = fields[end+'Model']

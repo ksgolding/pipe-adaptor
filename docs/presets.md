@@ -1,6 +1,6 @@
 # Vacuum and tool size presets
 
-The Customizer has two matching sections: **Source (flow from)** and **Destination (flow to)**. The source is usually a tool port; the destination is usually the vacuum hose. Each section has one connection model dropdown with the same full catalog. Either end can use any entry.
+The Customizer has two matching sections: **Source** and **Destination**. The source is usually a tool port; the destination is usually the vacuum hose. Each section has one connection model dropdown with the same full catalog. Either end can use any entry.
 
 Both ends default to Custom measurement. Each preset stores a mating **inner diameter (ID)** and **outer diameter (OD)** separately from its nominal hose-size reference. An inside fit selects ID; an over fit selects OD. The adaptor wall thickness is unrelated to the mating part's wall and never supplies a missing measurement.
 
@@ -48,6 +48,14 @@ The hose entries refer to hose/accessory families, **not automatically the inlet
 | RIDGID LA2520 (`ridgid_la2520`) | 63.5 mm | Unknown | Unknown | [LA2520](https://www.ridgid.com/us/en/la2520-7-foot-vac-hose) is a 2-1/2-inch hose kit with multiple adapters. |
 | RIDGID LA2570 (`ridgid_la2570`) | 47.625 mm | Unknown | Unknown | [LA2570](https://www.ridgid.com/us/en/la2570-10-foot-pro-vac-hose) is a 1-7/8-inch hose with adapters for 1-7/8- and 2-1/2-inch accessories. Choose the actual cuff you intend to use. |
 | DEWALT DXV09P (`dewalt_dxv09p`) | 47.625 mm | Unknown | Unknown | [DXV09P](https://www.dewalt.com/en-us/product/dxv09p/9-gallon-5-hp-poly-wet-dry-vacuum) includes a 1-7/8-inch hose. |
+| Milwaukee 0880-20 M18 2 gal hose (`milwaukee_0880`) | 31.75 mm (1-1/4 in) | Unknown | Unknown | [Milwaukee 49-90-2014 hose compatibility](https://www.milwaukeetool.com/products/details/1-1-4-x-2-to-6-expandable-hose/49-90-2014). Hose/accessory reference only; measure the selected cuff. |
+| Milwaukee 0960-20 M12 FUEL 1.6 gal hose (`milwaukee_0960`) | 31.75 mm (1-1/4 in) | Unknown | Unknown | [Milwaukee 49-90-2018 adapter compatibility with 1-1/4-inch hoses](https://www.milwaukeetool.com/products/details/vacuum-power-tool-adapter/49-90-2018). Hose/accessory reference only; measure the selected cuff. |
+| Milwaukee 0970-20 M18 FUEL PACKOUT 2.5 gal hose (`milwaukee_0970`) | 31.75 mm (1-1/4 in) | Unknown | Unknown | [Milwaukee 49-90-2014 hose compatibility](https://www.milwaukeetool.com/products/details/1-1-4-x-2-to-6-expandable-hose/49-90-2014). Hose/accessory reference only; measure the selected cuff. |
+| Milwaukee 0910-20 M18 FUEL 6 gal hose (`milwaukee_0910`) | 47.625 mm (1-7/8 in) | Unknown | Unknown | [Milwaukee 54-05-0175 service parts list, original hose and attachment size](https://documents.milwaukeetool.com/54-05-0175.pdf#page=2). Hose/accessory reference only; measure the selected cuff. |
+| Milwaukee 0920-20 M18 FUEL 9 gal hose (`milwaukee_0920`) | 47.625 mm (1-7/8 in) | Unknown | Unknown | [Milwaukee 54-05-0175 service parts list, original hose and attachment size](https://documents.milwaukeetool.com/54-05-0175.pdf#page=2). Hose/accessory reference only; measure the selected cuff. |
+| Milwaukee 0930-20 M18 FUEL 12 gal hose (`milwaukee_0930`) | 63.5 mm (2-1/2 in) | Unknown | Unknown | [Milwaukee 54-05-0175 service parts list, original hose and attachment size](https://documents.milwaukeetool.com/54-05-0175.pdf#page=2). Hose/accessory reference only; measure the selected cuff. |
+| Kreg Ionic Drive Wet/Dry Vac KPTWDV026B universal connector (`kreg_kptwdv026b_125`) | 31.75 mm (1-1/4 in reference) | Unknown | Unknown | [Kreg vacuum specifications](https://www.kregtool.com/shop/power-tools/dust-management/kreg-20v-ionic-drive-wetdry-vac-with-hepa-tool-only/KPTWDV026B.html): compatible tool-port/hose size, not a dimensioned connector drawing. |
+| Kreg Ionic Drive Wet/Dry Vac KPTWDV026B universal connector (`kreg_kptwdv026b_36`) | 36 mm (36 mm reference) | Unknown | Unknown | [Kreg vacuum specifications](https://www.kregtool.com/shop/power-tools/dust-management/kreg-20v-ionic-drive-wetdry-vac-with-hepa-tool-only/KPTWDV026B.html): compatible tool-port/hose size, not a dimensioned connector drawing. |
 
 ## Tool connections
 
@@ -66,18 +74,34 @@ Published connection sizes may describe compatible hoses rather than a dimension
 | DEWALT DWE7491RS (`dewalt_dwe7491rs`) | 63.5 mm | Unknown | Unknown | The [DEWALT catalog](https://cdn3.evostore.io/documents/fusion_us/fus_us_dewalt_catalog.pdf) lists a 2-1/2-inch dust port. This does not establish the blade-guard connection size. |
 | DEWALT standard miter duct (`dewalt_miter_150`) | 38.1 mm | Unknown | Unknown | [DEWALT support](https://support.dewalt.com/hc/en-us/articles/360012671538-DEWALT-Miter-Saws-Diameter-of-the-dust-duct) describes a standard duct accepting a 1.5-inch hose over its outside. Confirm your model uses that duct; this is not a universal AirLock dimension. |
 | Stanley tool - measured (`stanley_measured`) | Your measurement | Measured | Measured | No numeric size supplied. Uses that end's measured diameter just like Custom. A reliable mating diameter was not established for a specific Stanley power tool. |
+| Milwaukee 2831-20 track saw (`milwaukee_2831_1875`) | 47.625 mm (1-7/8 in) | Unknown | Unknown | [Milwaukee 2831-20](https://www.milwaukeetool.com/2831-20) lists compatible 1-7/8-inch vacuum hoses; this is not an exact port OD. |
+| Milwaukee 2648-20 sander supplied adapter (`milwaukee_2648_125`) | 31.75 mm (1-1/4 in) | Unknown | Unknown | [Milwaukee sell sheet, p. 2, hosted by Home Depot](https://images.thdstatic.com/catalog/pdfImages/90/90c9919d-982e-43af-a252-447e52b9c685.pdf#page=2): compatible hose size at the supplied adapter, not the bare sander port. |
+| Milwaukee 2648-20 sander supplied adapter (`milwaukee_2648_1875`) | 47.625 mm (1-7/8 in) | Unknown | Unknown | [Milwaukee sell sheet, p. 2, hosted by Home Depot](https://images.thdstatic.com/catalog/pdfImages/90/90c9919d-982e-43af-a252-447e52b9c685.pdf#page=2): compatible hose size at the supplied adapter, not the bare sander port. |
+| Milwaukee 2648-20 sander supplied adapter (`milwaukee_2648_250`) | 63.5 mm (2-1/2 in) | Unknown | Unknown | [Milwaukee sell sheet, p. 2, hosted by Home Depot](https://images.thdstatic.com/catalog/pdfImages/90/90c9919d-982e-43af-a252-447e52b9c685.pdf#page=2): compatible hose size at the supplied adapter, not the bare sander port. |
+| Milwaukee 2837-20 sander supplied adapter (`milwaukee_2837_125`) | 31.75 mm (1-1/4 in) | Unknown | Unknown | [Milwaukee product page, dust-bag / universal-adapter size illustration](https://www.milwaukeetool.com/products/details/m18-fuel-5-random-orbital-sander/2837-20): compatible hose size at the supplied adapter, not the bare sander port. |
+| Milwaukee 2837-20 sander supplied adapter (`milwaukee_2837_1875`) | 47.625 mm (1-7/8 in) | Unknown | Unknown | [Milwaukee product page, dust-bag / universal-adapter size illustration](https://www.milwaukeetool.com/products/details/m18-fuel-5-random-orbital-sander/2837-20): compatible hose size at the supplied adapter, not the bare sander port. |
+| Milwaukee 2837-20 sander supplied adapter (`milwaukee_2837_250`) | 63.5 mm (2-1/2 in) | Unknown | Unknown | [Milwaukee product page, dust-bag / universal-adapter size illustration](https://www.milwaukeetool.com/products/details/m18-fuel-5-random-orbital-sander/2837-20): compatible hose size at the supplied adapter, not the bare sander port. |
+| Kreg Edge KPTEDGE100B loose tenon joiner (`kreg_kptedge100b_125`) | 31.75 mm (1-1/4 in) | Unknown | Unknown | [Kreg Edge FAQ](https://www.kregtool.com/shop/power-tools/joining-systems/kreg-edge-20v-ionic-drive-loose-tenon-joiner-tool-only/KPTEDGE100B.html): 1-1/4-inch dust port; exact mating ID/OD is not specified. |
 
-Sources consulted 2026-11-29. Manufacturer catalogs and manuals hosted on other sites are identified above. Published nominal sizes were converted using exactly 25.4 mm per inch. No entry has been physically fit-tested for this project.
+Milwaukee entries checked 2026-12-03 against manufacturer product information. These 13 entries cover six vacuum models, the 2831-20 track saw, and three supplied-adapter hose sizes each for the 2648-20 and 2837-20 sanders. All are nominal references; actual mating ID/OD remains unknown. For a direct connection to a bare sander outlet, choose Custom and measure it. The vacuum entries describe the original hose family, not the vacuum-body inlet or a replacement hose.
+
+Kreg entries checked 2026-12-03. The Edge joiner has a published 1-1/4-inch dust port; the vacuum universal connector supports 1-1/4-inch and 36 mm connections. These are separate nominal references, not the inner and outer diameters of a single part. No 36 mm Edge port is claimed. Vacuum presets describe the universal connector at the tool end of the hose, not the vacuum-body inlet, and do not reproduce the connector's stepped shape. Select the surface you will actually mate to, measure it, and fit-test.
+
+Sources for the other original brand entries were consulted 2026-11-29. Manufacturer catalogs and manuals hosted on other sites are identified above. Published nominal sizes were converted using exactly 25.4 mm per inch. No entry has been physically fit-tested for this project.
 
 ## Scope and omissions
 
-The model makes round sleeves. Festool CLEANTEC, DEWALT AirLock, and vacuum locking tabs require additional geometry to reproduce their locking features. A round preset does not provide that mechanism.
+The model makes round sleeves. Festool CLEANTEC, DEWALT AirLock, Milwaukee quarter-turn/threaded hose connections, and vacuum locking tabs require additional geometry to reproduce their locking features. A round preset does not provide that mechanism.
 
 The DEWALT DXV12P was deliberately omitted because [its product page](https://www.dewalt.com/en-us/product/dxv12p/55-hp-12-gal-wetdry-vacuum) lists different hose diameters in its Features and Includes sections. A brand-wide preset would conceal this kind of ambiguity. Use Custom for an unlisted model or a different cuff.
+
+No numeric preset has been added for the Milwaukee 2723-20 router or 2736-20 table saw: a reliable connection size was not established in the sources reviewed. Use Custom for these and other unlisted tools. The stepped 49-90-2018 adapter is also not modeled: its published 1.22–1.41-inch OD range does not specify all three individual steps or their engagement lengths.
 
 Preset adjustments change the reference diameter, not the connector shape. Tapers, oval ports, threads, and unusual locking cuffs may still require a different model.
 
 ## Recording measured ID/OD pairs
+
+Submit preset changes and supporting evidence together in a pull request; no separate issue is needed. Follow the [contribution guide](../CONTRIBUTING.md), or give your AI tool [AGENTS.md](../AGENTS.md). New or revised evidence notes distinguish **Manufacturer nominal**, **Measured** and **Print-fit tested**, and cite manufacturer documentation, repository evidence or the supporting PR. A measured or tested label applies only to the documented connection and surfaces; unknown dimensions remain unknown.
 
 In `connection_presets()` each record is:
 

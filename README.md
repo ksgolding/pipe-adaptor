@@ -2,6 +2,8 @@
 
 Connect your tools to your shop vacuum or dust collection hose with a custom, 3D-printable adaptor. [pipe-adaptor.scad](pipe-adaptor.scad) lets you select common size presets or enter the measurements of each connection and choose whether the adaptor slips **inside** or **over** it. OpenSCAD then creates a model with adjustable fit, engagement lengths, and wall thickness, ready to export for printing.
 
+**Contribute a preset:** submit a pull request with your changes and supporting dimensions. See the [short contribution guide](CONTRIBUTING.md); [AGENTS.md](AGENTS.md) provides context for AI coding tools.
+
 ![Transparent render of the default adaptor, showing its two straight connection ends and central taper.](docs/adaptor-transparent.png)
 
 All dimensions are in **millimetres**. Both ends have straight bores and straight outside engagement surfaces. The model makes smooth round connections; it does not reproduce locking tabs, threads, bayonet fittings, or proprietary cuffs. See the [workshop photo](Print2.png) for a connection in use. Measure and test your own fit.
@@ -11,8 +13,8 @@ All dimensions are in **millimetres**. Both ends have straight bores and straigh
 Think of the connection as **Source (flow from) -> adaptor -> Destination (flow to)**. The source is usually the tool's dust port; the destination is usually the hose leading to the vacuum.
 
 1. Measure each mating connection. If the adaptor goes **inside**, measure the socket's inside diameter (ID). If it goes **over**, measure the port's outside diameter (OD).
-2. In **Source (flow from)**, choose the connection model and how the adaptor fits it. Use **Custom measurement** to enter the mating part's inner and outer diameters.
-3. In **Destination (flow to)**, do the same for the vacuum hose or other receiving connection. The controls are identical on both sides.
+2. In **Source**, choose the connection model and how the adaptor fits it. Use **Custom measurement** to enter the mating part's inner and outer diameters.
+3. In **Destination**, do the same for the vacuum hose or other receiving connection. The controls are identical on both sides.
 4. Set the insertion length and clearance for each end. The default wall is **3 mm**. Lead-ins add length beyond the straight insertion section.
 5. Under **Print settings**, select **Both test pieces**, render, and export an STL. Source is on the left; destination is on the right. Fit-test before selecting **Full adaptor** and printing it.
 
@@ -51,6 +53,10 @@ For a named preset, the custom measurement fields are ignored. Use the preset's 
 **Presets render immediately by default.** `allowNominalFallback = true` uses the nominal size when the selected mating ID/OD is unknown. The console identifies this as unverified; missing ID/OD values are not filled with guesses. Disable this option to require documented dimensions, or use Custom measurements for your actual connection.
 
 The [preset catalog](docs/presets.md) distinguishes documented ID/OD from nominal size references and explains how to record measured pairs. The console shows both mating dimensions, which dimension was selected, the calculated adaptor ID/OD, and the overall height. Default diametral clearance is 0.4 mm (0.2 mm per side); confirm fit with trial prints.
+
+**Milwaukee presets** are available in both dropdowns: 0880-20, 0960-20, 0970-20 PACKOUT, 0910-20, 0920-20 and 0930-20 vacuum hoses; the 2831-20 track saw; and the supplied hose adapters for the 2648-20 and 2837-20 sanders (three hose sizes each). These are nominal starting sizes with unknown mating ID/OD. Sander entries refer to the supplied adapter, not the bare tool outlet. See the [catalog and manufacturer sources](docs/presets.md) before measuring and printing a fit test.
+
+**Kreg presets** include the Edge KPTEDGE100B loose tenon joiner (1-1/4-inch dust-port reference) and KPTWDV026B Ionic Drive Wet/Dry Vac universal connector (separate 1-1/4-inch and 36 mm references). All three appear in both dropdowns. The two vacuum sizes describe compatible connections, not a documented ID/OD pair; select Custom for measured dimensions. Manufacturer sources and connection details are in the [preset catalog](docs/presets.md).
 
 ### Connecting a 4-inch pipe
 
@@ -107,9 +113,21 @@ These rules work at **both ends**. Source and destination identity, fit, and len
 
 ## Settings and dimensions
 
-![Outside profile showing calculated end diameters, straight engagement lengths, and transition height. Lead-ins are omitted from this schematic.](docs/dimensions.svg)
+The drawings use the Customizer control names, with the corresponding code names where useful. For example, **Source Length** is `sourceLength`. The matching descriptions in OpenSCAD explain the same measurements. Dimensions are in millimetres; angles are in degrees. These transparent schematics use plain white text and are best viewed on a dark background.
 
-The schematic omits lead-ins. In the actual model, each mouth has an additional lead-in of `leadIn` millimetres: an outside chamfer for an inside fit, or an inside chamfer for an over fit. The 45-degree chamfer has equal radial and axial size. Mouth dimensions therefore differ from the nominal straight-section dimensions.
+![Longitudinal section showing Source Length, Destination Length, Transition Length, Transition Angle, Lead In and calculated total height.](docs/dimensions.svg)
+
+Source is the smaller, upper end **in this illustration only**. OpenSCAD places the larger calculated adaptor OD on the build plate, so Source and Destination can swap positions. Their settings always stay with their respective connections. Straight Length excludes the added Lead In at each mouth.
+
+![Mating part inner and outer diameters, over and inside fits, and diametral clearance for Source and Destination.](docs/connection-dimensions.svg)
+
+**Inner Diameter and Outer Diameter describe the mating tool, pipe or hose**, not the printed adaptor. An **inside** fit uses the mating ID; an **over** fit uses the mating OD. The printed adaptor dimensions are calculated after applying Clearance, then Wall Thickness. Orange identifies the mating part and blue identifies the adaptor.
+
+**Source Preset Adjustment** (`sourcePresetAdjustment`) and **Destination Preset Adjustment** (`destinationPresetAdjustment`) correct the selected preset diameter before Clearance is applied. They are corrections rather than additional physical features: for example, preset ID 57.5 + adjustment 0.5 − inside-fit clearance 0.4 = adaptor OD 57.6 mm. Custom measurements ignore these adjustments.
+
+![Enlarged wall sections showing radial Wall Thickness and equal axial and radial Lead In dimensions for over and inside fits.](docs/lead-in-dimensions.svg)
+
+The 45-degree Lead In is an inside chamfer for an **over** fit or an outside chamfer for an **inside** fit. It adds length beyond the straight engagement. At the mouth, the chamfer reduces the wall by Lead In, so mouth diameters differ from the calculated straight-section diameters. Wall Thickness is measured radially, including along the transition, not perpendicular to the slope.
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
@@ -233,7 +251,7 @@ pipeAdaptor(
 
 ## Validation
 
-[Geometry regression checks](tests/check_geometry.py) render 141 valid cases and reject 41 invalid-input cases using OpenSCAD. They check closed manifold meshes, triangle winding, component counts, bore/outer dimensions at multiple engagement depths, transition dimensions, lead-ins, total height, and test-piece placement. Cases include equal diameters, reversed sizes with unequal lengths, all inside/over combinations, and lead-ins enabled/disabled. They also verify matching Source/Destination controls, every model on either end in both fit directions, independent settings, ID/OD selection, unknown dimensions, explicit nominal fallback, invalid diameter pairs, and custom measurement behavior. These checks passed with OpenSCAD 2026.10.31; physical fit testing is still required.
+[Geometry regression checks](tests/check_geometry.py) render 205 valid cases and reject 105 invalid-input cases using OpenSCAD. They check closed manifold meshes, triangle winding, component counts, bore/outer dimensions at multiple engagement depths, transition dimensions, lead-ins, total height, and test-piece placement. Cases include equal diameters, reversed sizes with unequal lengths, all inside/over combinations, and lead-ins enabled/disabled. They also verify matching Source/Destination controls, every model on either end in both fit directions, independent settings, ID/OD selection, unknown dimensions, explicit nominal fallback, invalid diameter pairs, and custom measurement behavior. These checks passed with OpenSCAD 2026.10.31; physical fit testing is still required.
 
 ```powershell
 python tests/check_geometry.py --openscad "C:\Program Files\OpenSCAD (Nightly)\openscad.exe"

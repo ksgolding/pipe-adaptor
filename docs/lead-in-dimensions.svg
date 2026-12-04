@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="690" viewBox="0 0 1100 690" role="img" aria-labelledby="title desc">
+<title id="title">Wall thickness and lead-in detail</title><desc id="desc">Enlarged longitudinal sections of one adaptor wall. Wall Thickness is radial. Lead In is a 45 degree chamfer with equal axial and radial sizes, added beyond the straight engagement.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="white"/></marker></defs>
+<g font-family="Segoe UI, Arial, sans-serif" fill="white">
+<text x="30" y="38" font-size="26" text-anchor="start">3 / Wall thickness and mouth detail</text>
+<text x="30" y="70" font-size="17" text-anchor="start">Enlarged section of one wall. Both ends use the same Wall Thickness and Lead In.</text>
+<text x="45" y="120" font-size="22" text-anchor="start">Adaptor goes over</text>
+<path d="M160 190 H250 L250 250 V460 H100 V250 Z" stroke="#73d7ee" stroke-width="2" fill="#216377"/>
+<path d="M75 250 H275" stroke="#ffffff" stroke-width="1.5" fill="none" stroke-dasharray="6 6"/>
+<path d="M100 490 H250" stroke="#ffffff" stroke-width="1.5" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M100 468 V505 M250 468 V505" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+<text x="175" y="532" font-size="20" text-anchor="middle">Wall Thickness</text>
+<text x="175" y="558" font-size="16" text-anchor="middle">wallThickness (radial)</text>
+<path d="M290 190 V250" stroke="#ffffff" stroke-width="1.5" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M260 190 H300 M260 250 H300" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+<text x="315" y="213" font-size="18" text-anchor="start">Lead In</text>
+<text x="315" y="237" font-size="16" text-anchor="start">axial</text>
+<path d="M100 163 H160" stroke="#ffffff" stroke-width="1.5" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M100 170 V185 M160 170 V185" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+<text x="175" y="150" font-size="16" text-anchor="middle">Lead In (radial)</text>
+<path d="M290 260 V460" stroke="#ffffff" stroke-width="1.5" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="315" y="344" font-size="17" text-anchor="start">Straight</text>
+<text x="315" y="370" font-size="17" text-anchor="start">Length</text>
+<text x="45" y="590" font-size="17" text-anchor="start">Bore ←     wall     → Outside</text>
+<text x="595" y="120" font-size="22" text-anchor="start">Adaptor goes inside</text>
+<path d="M650 190 H740 L800 250 V460 H650 V250 Z" stroke="#73d7ee" stroke-width="2" fill="#216377"/>
+<path d="M625 250 H825" stroke="#ffffff" stroke-width="1.5" fill="none" stroke-dasharray="6 6"/>
+<path d="M650 490 H800" stroke="#ffffff" stroke-width="1.5" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M650 468 V505 M800 468 V505" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+<text x="725" y="532" font-size="20" text-anchor="middle">Wall Thickness</text>
+<text x="725" y="558" font-size="16" text-anchor="middle">wallThickness (radial)</text>
+<path d="M840 190 V250" stroke="#ffffff" stroke-width="1.5" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M810 190 H850 M810 250 H850" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+<text x="865" y="213" font-size="18" text-anchor="start">Lead In</text>
+<text x="865" y="237" font-size="16" text-anchor="start">axial</text>
+<path d="M740 163 H800" stroke="#ffffff" stroke-width="1.5" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M740 170 V185 M800 170 V185" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+<text x="725" y="150" font-size="16" text-anchor="middle">Lead In (radial)</text>
+<path d="M840 260 V460" stroke="#ffffff" stroke-width="1.5" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="865" y="344" font-size="17" text-anchor="start">Straight</text>
+<text x="865" y="370" font-size="17" text-anchor="start">Length</text>
+<text x="595" y="590" font-size="17" text-anchor="start">Bore ←     wall     → Outside</text>
+<text x="30" y="633" font-size="18" text-anchor="start">Lead In (leadIn) adds axial length; its radial cut is equal in size (45°). Set 0 to disable.</text>
+<text x="30" y="665" font-size="18" text-anchor="start">Mouth wall = Wall Thickness − Lead In. Lead In must be smaller than Wall Thickness.</text>
+</g></svg>

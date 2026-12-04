@@ -1,30 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-labelledby="title desc">
-  <title id="title">Pipe adaptor outside dimensions</title>
-  <desc id="desc">A smaller straight upper end connects through a taper to a larger straight lower end. Diameter arrows span the outside edges. Heights label each straight end and the transition. The inside bore is not shown.</desc>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#263f59"/></marker>
-  </defs>
-  <g font-family="Segoe UI, Arial, sans-serif" fill="#172d43">
-    <text fill="white" x="36" y="40" font-size="25" font-weight="700">Measure the outside. Choose the fit separately.</text>
-    <text fill="white" x="36" y="69" font-size="16">Outside profile - lead-ins omitted - not to scale - dimensions in mm</text>
-    <path d="M 340 150 L 520 150 L 520 245 L 610 370 L 610 465 L 250 465 L 250 370 L 340 245 Z" fill="#cce7ee" stroke="#17647b" stroke-width="3"/>
-    <path d="M 430 135 V 480" stroke="#688599" stroke-dasharray="6 6"/>
-    <path d="M 340 245 H 520 M 250 370 H 610" stroke="#688599" stroke-dasharray="5 5"/>
-    <g stroke="#263f59" fill="none" stroke-width="1.5">
-      <path d="M 340 118 H 520" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-      <path d="M 340 127 V 145 M 520 127 V 145"/>
-      <path d="M 250 500 H 610" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-      <path d="M 250 475 V 492 M 610 475 V 492"/>
-      <path d="M 655 155 V 240 M 655 253 V 362 M 655 378 V 460" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-      <path d="M 530 150 H 665 M 530 245 H 665 M 620 370 H 665 M 620 465 H 665" stroke="#8aa1b0"/>
-    </g>
-    <text fill="white" x="430" y="106" font-size="19" text-anchor="middle">Smaller calculated OD</text>
-    <text fill="white" x="430" y="533" font-size="19" text-anchor="middle">Larger calculated OD</text>
-    <text fill="white" x="682" y="201" font-size="19">Upper end engagement</text>
-    <text fill="white" x="682" y="302" font-size="19">Transition height</text>
-    <text fill="white" x="682" y="329" font-size="15">Automatic or explicit length</text>
-    <text fill="white" x="682" y="424" font-size="19">Lower end engagement</text>
-    <text fill="white" x="44" y="203" font-size="18" font-weight="600">Smaller end</text>
-    <text fill="white" x="44" y="421" font-size="18" font-weight="600">Larger end</text>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="720" viewBox="0 0 1100 720" role="img" aria-labelledby="title desc">
+<title id="title">Lengths and transition</title><desc id="desc">Longitudinal section with Source at the top and Destination at the bottom. Straight lengths exclude the lead-ins. Transition angle is measured from the vertical axis.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="white"/></marker></defs>
+<g font-family="Segoe UI, Arial, sans-serif" fill="white">
+<text x="30" y="38" font-size="26" text-anchor="start">1 / Adaptor lengths and transition</text>
+<text x="30" y="70" font-size="17" text-anchor="start">Example orientation: Source above Destination. Larger adaptor OD always prints at the bottom.</text>
+<path d="M296 150 H344 L332 162 V270 L252 450 V570 H228 L216 558 V450 L296 270 V150 Z" stroke="#73d7ee" stroke-width="2" fill="#216377"/>
+<path d="M464 150 H512 V270 L592 450 V558 L580 570 H556 V450 L476 270 V162 Z" stroke="#73d7ee" stroke-width="2" fill="#216377"/>
+<path d="M404 130 V585" stroke="#73d7ee" stroke-width="1.5" fill="none" stroke-dasharray="6 6"/>
+<path d="M520 150 H655" stroke="#ffffff" stroke-width="1.5" fill="none" stroke-dasharray="6 6"/>
+<path d="M520 162 H655" stroke="#ffffff" stroke-width="1.5" fill="none" stroke-dasharray="6 6"/>
+<path d="M520 270 H655" stroke="#ffffff" stroke-width="1.5" fill="none" stroke-dasharray="6 6"/>
+<path d="M600 450 H655" stroke="#ffffff" stroke-width="1.5" fill="none" stroke-dasharray="6 6"/>
+<path d="M600 558 H655" stroke="#ffffff" stroke-width="1.5" fill="none" stroke-dasharray="6 6"/>
+<path d="M600 570 H655" stroke="#ffffff" stroke-width="1.5" fill="none" stroke-dasharray="6 6"/>
+<path d="M644 162 V270" stroke="#ffffff" stroke-width="1.5" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="670" y="212" font-size="19" text-anchor="start">Source Length</text>
+<text x="670" y="238" font-size="15" text-anchor="start">sourceLength</text>
+<path d="M644 270 V450" stroke="#ffffff" stroke-width="1.5" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="670" y="352" font-size="19" text-anchor="start">Transition Length</text>
+<text x="670" y="378" font-size="15" text-anchor="start">transitionLength: 0 = automatic</text>
+<path d="M644 450 V558" stroke="#ffffff" stroke-width="1.5" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="670" y="496" font-size="19" text-anchor="start">Destination Length</text>
+<text x="670" y="522" font-size="15" text-anchor="start">destinationLength</text>
+<text x="670" y="147" font-size="17" text-anchor="start">Lead In (enlarged)</text>
+<text x="670" y="579" font-size="17" text-anchor="start">Lead In (enlarged)</text>
+<path d="M205 150 H140 M205 570 H140 M150 150 V570" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+<path d="M150 150 V570" stroke="#ffffff" stroke-width="1.5" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="35" y="342" font-size="17" text-anchor="start">Total height</text>
+<text x="35" y="367" font-size="15" text-anchor="start">(calculated)</text>
+<path d="M512 270 V365" stroke="#ffffff" stroke-width="1.5" fill="none" stroke-dasharray="6 6"/>
+<path d="M512 325 Q526 325 535 320" stroke="#ffffff" stroke-width="2" fill="none"/>
+<path d="M530 327 L565 310 H610" stroke="#ffffff" stroke-width="1" fill="none"/>
+<text x="670" y="290" font-size="17" text-anchor="start">Transition Angle</text>
+<path d="M610 310 L655 286" stroke="#ffffff" stroke-width="1" fill="none"/>
+<text x="30" y="624" font-size="19" text-anchor="start">Total height = Source Length + Destination Length + transition height + 2 × Lead In</text>
+<text x="30" y="655" font-size="17" text-anchor="start">Transition Angle is from the vertical axis, used only for automatic transition length.</text>
+<text x="30" y="685" font-size="16" text-anchor="start">Section view • not to scale • equal end ODs have no transition • all lengths in mm</text>
+</g></svg>

@@ -1,50 +1,50 @@
 // Pipe adaptor. Dimensions and diametral clearances are in millimetres.
 
-/* [Source (flow from)] */
+/* [Source] */
 // Connection model or hose size. Nominal presets require measuring and a fit test.
-sourceModel = "custom"; // [custom:Custom measurement, festool_ets:Festool ETS 125/3 or 150/3 or 150/5 - 27 mm nominal, festool_ts55_d27:Festool TS 55 FEQ-F - D27 connection nominal, festool_ts55_d36:Festool TS 55 FEQ-F - D36 connection nominal, festool_kapex_d36:Festool KAPEX KS 120 - D36 connection nominal, ryobi_pblcs300_125:RYOBI PBLCS300 adapter - 1-1/4 in nominal, ryobi_pblcs300_1875:RYOBI PBLCS300 adapter - 1-7/8 in nominal, ridgid_r4512:RIDGID R4512 dust chute - 4 in nominal, dewalt_dwe7491rs:DEWALT DWE7491RS dust port - 2-1/2 in nominal, dewalt_miter_150:DEWALT standard miter duct - 1-1/2 in nominal, stanley_measured:Stanley tool - use measured diameter, pvc_sch40_4:4 in Schedule 40 PVC - ID 102.2604 / OD 114.3 mm, pipe_4:Standard 4 in pipe - 101.6 mm diameter, dust_4:Dust collection hose 4 in - nominal, shopvac_125:Shop-Vac accessories 1-1/4 in - nominal, generic_1875:Generic hose 1-7/8 in - nominal, generic_250:Generic hose 2-1/2 in - nominal, festool_d27:Festool D27 hose - nominal, festool_d36:Festool D36 hose - nominal, ryobi_a32vh05:RYOBI A32VH05 / RY40WD01 hose 1-7/8 in - nominal, stanley_sl18116p:Stanley SL18116P hose 1-1/4 in - nominal, stanley_sl18191p:Stanley SL18191P hose 1-7/8 in - nominal, ridgid_la2520:RIDGID LA2520 hose 2-1/2 in - nominal, ridgid_la2570:RIDGID LA2570 hose 1-7/8 in - nominal, dewalt_dxv09p:DEWALT DXV09P hose 1-7/8 in - nominal]
+sourceModel = "custom"; // [custom:Custom measurement, festool_ets:Festool ETS 125/3 or 150/3 or 150/5 - 27 mm nominal, festool_ts55_d27:Festool TS 55 FEQ-F - D27 connection nominal, festool_ts55_d36:Festool TS 55 FEQ-F - D36 connection nominal, festool_kapex_d36:Festool KAPEX KS 120 - D36 connection nominal, ryobi_pblcs300_125:RYOBI PBLCS300 adapter - 1-1/4 in nominal, ryobi_pblcs300_1875:RYOBI PBLCS300 adapter - 1-7/8 in nominal, ridgid_r4512:RIDGID R4512 dust chute - 4 in nominal, dewalt_dwe7491rs:DEWALT DWE7491RS dust port - 2-1/2 in nominal, dewalt_miter_150:DEWALT standard miter duct - 1-1/2 in nominal, stanley_measured:Stanley tool - use measured diameter, pvc_sch40_4:4 in Schedule 40 PVC - ID 102.2604 / OD 114.3 mm, pipe_4:Standard 4 in pipe - 101.6 mm diameter, dust_4:Dust collection hose 4 in - nominal, shopvac_125:Shop-Vac accessories 1-1/4 in - nominal, generic_1875:Generic hose 1-7/8 in - nominal, generic_250:Generic hose 2-1/2 in - nominal, festool_d27:Festool D27 hose - nominal, festool_d36:Festool D36 hose - nominal, ryobi_a32vh05:RYOBI A32VH05 / RY40WD01 hose 1-7/8 in - nominal, stanley_sl18116p:Stanley SL18116P hose 1-1/4 in - nominal, stanley_sl18191p:Stanley SL18191P hose 1-7/8 in - nominal, ridgid_la2520:RIDGID LA2520 hose 2-1/2 in - nominal, ridgid_la2570:RIDGID LA2570 hose 1-7/8 in - nominal, dewalt_dxv09p:DEWALT DXV09P hose 1-7/8 in - nominal, milwaukee_0880:Milwaukee 0880-20 M18 2 gal hose - 1-1/4 in nominal, milwaukee_0960:Milwaukee 0960-20 M12 FUEL 1.6 gal hose - 1-1/4 in nominal, milwaukee_0970:Milwaukee 0970-20 M18 FUEL PACKOUT 2.5 gal hose - 1-1/4 in nominal, milwaukee_0910:Milwaukee 0910-20 M18 FUEL 6 gal hose - 1-7/8 in nominal, milwaukee_0920:Milwaukee 0920-20 M18 FUEL 9 gal hose - 1-7/8 in nominal, milwaukee_0930:Milwaukee 0930-20 M18 FUEL 12 gal hose - 2-1/2 in nominal, milwaukee_2831_1875:Milwaukee 2831-20 track saw vac port - 1-7/8 in hose nominal, milwaukee_2648_125:Milwaukee 2648-20 sander supplied adapter - 1-1/4 in hose nominal, milwaukee_2648_1875:Milwaukee 2648-20 sander supplied adapter - 1-7/8 in hose nominal, milwaukee_2648_250:Milwaukee 2648-20 sander supplied adapter - 2-1/2 in hose nominal, milwaukee_2837_125:Milwaukee 2837-20 sander supplied adapter - 1-1/4 in hose nominal, milwaukee_2837_1875:Milwaukee 2837-20 sander supplied adapter - 1-7/8 in hose nominal, milwaukee_2837_250:Milwaukee 2837-20 sander supplied adapter - 2-1/2 in hose nominal, kreg_kptedge100b_125:Kreg Edge KPTEDGE100B loose tenon joiner - 1-1/4 in port nominal, kreg_kptwdv026b_125:Kreg KPTWDV026B Ionic Drive vac universal connector - 1-1/4 in nominal, kreg_kptwdv026b_36:Kreg KPTWDV026B Ionic Drive vac universal connector - 36 mm nominal]
 // How this adaptor end fits the mating connection.
 sourceFit = "over"; // [inside:Adaptor goes inside, over:Adaptor goes over]
-// Custom/Stanley measured entry only: mating part INNER diameter. Zero means unknown.
+// Source Inner Diameter — mating part ID; Custom/Stanley measured only. 0 = unknown.
 sourceInnerDiameter = 40.6; // [0:0.1:300]
-// Custom/Stanley measured entry only: mating part OUTER diameter. Zero means unknown.
+// Source Outer Diameter — mating part OD; Custom/Stanley measured only. 0 = unknown.
 sourceOuterDiameter = 46.6; // [0:0.1:300]
-// Full straight insertion length, excluding the added lead-in.
+// Source Length — straight engagement in mm, excluding Lead In.
 sourceLength = 26; // [1:0.1:150]
-// Total diameter allowance (not per side). Positive makes the fit looser.
+// Source Clearance — total diameter allowance in mm; gap per side is half this value.
 sourceClearance = 0.4; // [0:0.05:3]
-// Presets only: correction to the selected ID or OD. Ignored for Custom.
+// Source Preset Adjustment — correction in mm to selected preset ID/OD before Clearance; ignored for Custom.
 sourcePresetAdjustment = 0; // [-30:0.05:30]
 
-/* [Destination (flow to)] */
+/* [Destination] */
 // Connection model or hose size. Nominal presets require measuring and a fit test.
-destinationModel = "custom"; // [custom:Custom measurement, festool_ets:Festool ETS 125/3 or 150/3 or 150/5 - 27 mm nominal, festool_ts55_d27:Festool TS 55 FEQ-F - D27 connection nominal, festool_ts55_d36:Festool TS 55 FEQ-F - D36 connection nominal, festool_kapex_d36:Festool KAPEX KS 120 - D36 connection nominal, ryobi_pblcs300_125:RYOBI PBLCS300 adapter - 1-1/4 in nominal, ryobi_pblcs300_1875:RYOBI PBLCS300 adapter - 1-7/8 in nominal, ridgid_r4512:RIDGID R4512 dust chute - 4 in nominal, dewalt_dwe7491rs:DEWALT DWE7491RS dust port - 2-1/2 in nominal, dewalt_miter_150:DEWALT standard miter duct - 1-1/2 in nominal, stanley_measured:Stanley tool - use measured diameter, pvc_sch40_4:4 in Schedule 40 PVC - ID 102.2604 / OD 114.3 mm, pipe_4:Standard 4 in pipe - 101.6 mm diameter, dust_4:Dust collection hose 4 in - nominal, shopvac_125:Shop-Vac accessories 1-1/4 in - nominal, generic_1875:Generic hose 1-7/8 in - nominal, generic_250:Generic hose 2-1/2 in - nominal, festool_d27:Festool D27 hose - nominal, festool_d36:Festool D36 hose - nominal, ryobi_a32vh05:RYOBI A32VH05 / RY40WD01 hose 1-7/8 in - nominal, stanley_sl18116p:Stanley SL18116P hose 1-1/4 in - nominal, stanley_sl18191p:Stanley SL18191P hose 1-7/8 in - nominal, ridgid_la2520:RIDGID LA2520 hose 2-1/2 in - nominal, ridgid_la2570:RIDGID LA2570 hose 1-7/8 in - nominal, dewalt_dxv09p:DEWALT DXV09P hose 1-7/8 in - nominal]
+destinationModel = "custom"; // [custom:Custom measurement, festool_ets:Festool ETS 125/3 or 150/3 or 150/5 - 27 mm nominal, festool_ts55_d27:Festool TS 55 FEQ-F - D27 connection nominal, festool_ts55_d36:Festool TS 55 FEQ-F - D36 connection nominal, festool_kapex_d36:Festool KAPEX KS 120 - D36 connection nominal, ryobi_pblcs300_125:RYOBI PBLCS300 adapter - 1-1/4 in nominal, ryobi_pblcs300_1875:RYOBI PBLCS300 adapter - 1-7/8 in nominal, ridgid_r4512:RIDGID R4512 dust chute - 4 in nominal, dewalt_dwe7491rs:DEWALT DWE7491RS dust port - 2-1/2 in nominal, dewalt_miter_150:DEWALT standard miter duct - 1-1/2 in nominal, stanley_measured:Stanley tool - use measured diameter, pvc_sch40_4:4 in Schedule 40 PVC - ID 102.2604 / OD 114.3 mm, pipe_4:Standard 4 in pipe - 101.6 mm diameter, dust_4:Dust collection hose 4 in - nominal, shopvac_125:Shop-Vac accessories 1-1/4 in - nominal, generic_1875:Generic hose 1-7/8 in - nominal, generic_250:Generic hose 2-1/2 in - nominal, festool_d27:Festool D27 hose - nominal, festool_d36:Festool D36 hose - nominal, ryobi_a32vh05:RYOBI A32VH05 / RY40WD01 hose 1-7/8 in - nominal, stanley_sl18116p:Stanley SL18116P hose 1-1/4 in - nominal, stanley_sl18191p:Stanley SL18191P hose 1-7/8 in - nominal, ridgid_la2520:RIDGID LA2520 hose 2-1/2 in - nominal, ridgid_la2570:RIDGID LA2570 hose 1-7/8 in - nominal, dewalt_dxv09p:DEWALT DXV09P hose 1-7/8 in - nominal, milwaukee_0880:Milwaukee 0880-20 M18 2 gal hose - 1-1/4 in nominal, milwaukee_0960:Milwaukee 0960-20 M12 FUEL 1.6 gal hose - 1-1/4 in nominal, milwaukee_0970:Milwaukee 0970-20 M18 FUEL PACKOUT 2.5 gal hose - 1-1/4 in nominal, milwaukee_0910:Milwaukee 0910-20 M18 FUEL 6 gal hose - 1-7/8 in nominal, milwaukee_0920:Milwaukee 0920-20 M18 FUEL 9 gal hose - 1-7/8 in nominal, milwaukee_0930:Milwaukee 0930-20 M18 FUEL 12 gal hose - 2-1/2 in nominal, milwaukee_2831_1875:Milwaukee 2831-20 track saw vac port - 1-7/8 in hose nominal, milwaukee_2648_125:Milwaukee 2648-20 sander supplied adapter - 1-1/4 in hose nominal, milwaukee_2648_1875:Milwaukee 2648-20 sander supplied adapter - 1-7/8 in hose nominal, milwaukee_2648_250:Milwaukee 2648-20 sander supplied adapter - 2-1/2 in hose nominal, milwaukee_2837_125:Milwaukee 2837-20 sander supplied adapter - 1-1/4 in hose nominal, milwaukee_2837_1875:Milwaukee 2837-20 sander supplied adapter - 1-7/8 in hose nominal, milwaukee_2837_250:Milwaukee 2837-20 sander supplied adapter - 2-1/2 in hose nominal, kreg_kptedge100b_125:Kreg Edge KPTEDGE100B loose tenon joiner - 1-1/4 in port nominal, kreg_kptwdv026b_125:Kreg KPTWDV026B Ionic Drive vac universal connector - 1-1/4 in nominal, kreg_kptwdv026b_36:Kreg KPTWDV026B Ionic Drive vac universal connector - 36 mm nominal]
 // How this adaptor end fits the mating connection.
 destinationFit = "inside"; // [inside:Adaptor goes inside, over:Adaptor goes over]
-// Custom/Stanley measured entry only: mating part INNER diameter. Zero means unknown.
+// Destination Inner Diameter — mating part ID; Custom/Stanley measured only. 0 = unknown.
 destinationInnerDiameter = 101.6; // [0:0.1:300]
-// Custom/Stanley measured entry only: mating part OUTER diameter. Zero means unknown.
+// Destination Outer Diameter — mating part OD; Custom/Stanley measured only. 0 = unknown.
 destinationOuterDiameter = 107.6; // [0:0.1:300]
-// Full straight insertion length, excluding the added lead-in.
+// Destination Length — straight engagement in mm, excluding Lead In.
 destinationLength = 26; // [1:0.1:150]
-// Total diameter allowance (not per side). Positive makes the fit looser.
+// Destination Clearance — total diameter allowance in mm; gap per side is half this value.
 destinationClearance = 0.4; // [0:0.05:3]
-// Presets only: correction to the selected ID or OD. Ignored for Custom.
+// Destination Preset Adjustment — correction in mm to selected preset ID/OD before Clearance; ignored for Custom.
 destinationPresetAdjustment = 0; // [-30:0.05:30]
 
 /* [Print settings] */
 // Use nominal sizes when preset ID/OD is unknown. Disable to require documented dimensions.
 allowNominalFallback = true;
 
-// Radial wall thickness. ID = OD - 2 * wallThickness.
+// Wall Thickness — radial thickness in mm, including along the transition.
 wallThickness = 3; // [0.5:0.1:10]
 // Test pieces retain full engagement depth and the same print orientation.
 outputMode = "adaptor"; // [adaptor:Full adaptor, both:Both test pieces, source:Source test piece, destination:Destination test piece]
-// 45-degree lead-in size, added at each mouth. Zero disables; must be less than wall.
+// Lead In — axial and radial size of the 45-degree mouth chamfer in mm; added beyond Length. 0 disables; must be smaller than Wall Thickness.
 leadIn = 0.6; // [0:0.1:3]
-// Zero selects automatic transition length. Equal ODs always make a straight coupler.
+// Transition Length — axial height in mm. 0 = automatic; equal end ODs always have no transition.
 transitionLength = 0; // [0:0.1:300]
-// Automatic transition angle from vertical; 26.565 degrees gives height = OD difference.
+// Transition Angle — angle from the vertical axis in degrees; used when Transition Length is 0.
 transitionAngle = 26.565051177078; // [5:0.1:75]
 // Use matching preview/export resolution when checking a fit visually.
 previewSegments = 60; // [24:1:360]
@@ -83,7 +83,23 @@ function connection_presets() = [
     ["stanley_sl18191p", undef, undef, 47.625, "Nominal reference only; mating ID/OD not established"],
     ["ridgid_la2520", undef, undef, 63.5, "Nominal reference only; mating ID/OD not established"],
     ["ridgid_la2570", undef, undef, 47.625, "Nominal reference only; mating ID/OD not established"],
-    ["dewalt_dxv09p", undef, undef, 47.625, "Nominal reference only; mating ID/OD not established"]
+    ["dewalt_dxv09p", undef, undef, 47.625, "Nominal reference only; mating ID/OD not established"],
+    ["milwaukee_0880", undef, undef, 31.75, "Milwaukee 0880-20 hose family; nominal only, mating ID/OD unknown"],
+    ["milwaukee_0960", undef, undef, 31.75, "Milwaukee 0960-20 hose family; nominal only, mating ID/OD unknown"],
+    ["milwaukee_0970", undef, undef, 31.75, "Milwaukee 0970-20 hose family; nominal only, mating ID/OD unknown"],
+    ["milwaukee_0910", undef, undef, 47.625, "Milwaukee 0910-20 hose family; nominal only, mating ID/OD unknown"],
+    ["milwaukee_0920", undef, undef, 47.625, "Milwaukee 0920-20 hose family; nominal only, mating ID/OD unknown"],
+    ["milwaukee_0930", undef, undef, 63.5, "Milwaukee 0930-20 hose family; nominal only, mating ID/OD unknown"],
+    ["milwaukee_2831_1875", undef, undef, 47.625, "Milwaukee 2831-20 lists 1-7/8 in hose compatibility; mating ID/OD unknown"],
+    ["milwaukee_2648_125", undef, undef, 31.75, "Milwaukee 2648-20 supplied adapter hose compatibility; not bare port dimensions; mating ID/OD unknown"],
+    ["milwaukee_2648_1875", undef, undef, 47.625, "Milwaukee 2648-20 supplied adapter hose compatibility; not bare port dimensions; mating ID/OD unknown"],
+    ["milwaukee_2648_250", undef, undef, 63.5, "Milwaukee 2648-20 supplied adapter hose compatibility; not bare port dimensions; mating ID/OD unknown"],
+    ["milwaukee_2837_125", undef, undef, 31.75, "Milwaukee 2837-20 supplied adapter hose compatibility; not bare port dimensions; mating ID/OD unknown"],
+    ["milwaukee_2837_1875", undef, undef, 47.625, "Milwaukee 2837-20 supplied adapter hose compatibility; not bare port dimensions; mating ID/OD unknown"],
+    ["milwaukee_2837_250", undef, undef, 63.5, "Milwaukee 2837-20 supplied adapter hose compatibility; not bare port dimensions; mating ID/OD unknown"],
+    ["kreg_kptedge100b_125", undef, undef, 31.75, "Kreg Edge product FAQ lists 1-1/4 in dust port; mating ID/OD unknown"],
+    ["kreg_kptwdv026b_125", undef, undef, 31.75, "Kreg vac universal connector compatibility with 1-1/4 in tool ports; mating ID/OD unknown"],
+    ["kreg_kptwdv026b_36", undef, undef, 36, "Kreg vac universal connector compatibility with 36 mm tool ports; mating ID/OD unknown"]
 ];
 
 function preset_record(model, catalog) =
