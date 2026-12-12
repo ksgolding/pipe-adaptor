@@ -1,37 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="850" viewBox="0 0 1100 850" role="img" aria-labelledby="title desc">
-<title id="title">Mating diameters and clearance</title><desc id="desc">End views distinguish the tool or hose dimensions from printed adaptor dimensions. Over uses mating OD; inside uses mating ID. Clearance is the diameter difference, twice the radial gap.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520" role="img" aria-labelledby="title desc">
+<title id="title">Pipe Fit and Pipe Diameter</title>
+<desc id="desc">Inner holds the outside of the blue adaptor fixed. Outer holds the bore fixed. Orange shows the mating pipe.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="white"/></marker></defs>
 <g font-family="Segoe UI, Arial, sans-serif" fill="white">
-<text x="30" y="38" font-size="26" text-anchor="start">2 / Measure the mating part, then choose the fit</text>
-<text x="30" y="70" font-size="17" text-anchor="start">The same measurements and rules apply independently to Source and Destination.</text>
-<path d="M440 265 A135 135 0 1 0 170 265 A135 135 0 1 0 440 265 M395 265 A90 90 0 1 0 215 265 A90 90 0 1 0 395 265" fill="#805b31" fill-rule="evenodd" stroke="#ffbf75" stroke-width="2"/>
-<path d="M170 265 H440" stroke="#ffffff" stroke-width="1.5" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="305" y="246" font-size="18" text-anchor="middle">Outer diameter (OD)</text>
-<path d="M215 265 V325 M395 265 V325" fill="none" stroke="white" stroke-dasharray="4 4"/>
-<path d="M215 315 H395" stroke="#ffffff" stroke-width="1.5" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="305" y="344" font-size="18" text-anchor="middle">Inner diameter (ID)</text>
-<text x="520" y="154" font-size="19" text-anchor="start">Source Inner Diameter / Destination Inner Diameter</text>
-<text x="520" y="184" font-size="16" text-anchor="start">sourceInnerDiameter / destinationInnerDiameter</text>
-<text x="520" y="226" font-size="19" text-anchor="start">Source Outer Diameter / Destination Outer Diameter</text>
-<text x="520" y="256" font-size="16" text-anchor="start">sourceOuterDiameter / destinationOuterDiameter</text>
-<text x="520" y="306" font-size="17" text-anchor="start">Measure the tool port, pipe or hose cuff (orange).</text>
-<text x="520" y="335" font-size="17" text-anchor="start">These are NOT the printed adaptor diameters.</text>
-<text x="520" y="364" font-size="16" text-anchor="start">Custom measurements: enter 0 for an unknown diameter.</text>
-<text x="30" y="432" font-size="21" text-anchor="start">Source Fit / Destination Fit: Adaptor goes over</text>
-<text x="580" y="432" font-size="21" text-anchor="start">Adaptor goes inside</text>
-<circle cx="265" cy="570" r="105" fill="none" stroke="#73d7ee" stroke-width="24"/>
-<circle cx="265" cy="570" r="64" fill="none" stroke="#ffbf75" stroke-width="24"/>
-<path d="M341 570 H358" stroke="#ffffff" stroke-width="1.5" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<path d="M350 574 L410 620 H475" stroke="#ffffff" stroke-width="1.5" fill="none"/>
-<text x="390" y="658" font-size="16" text-anchor="start">Gap = Clearance / 2</text>
-<circle cx="790" cy="570" r="105" fill="none" stroke="#ffbf75" stroke-width="24"/>
-<circle cx="790" cy="570" r="64" fill="none" stroke="#73d7ee" stroke-width="24"/>
-<path d="M866 570 H883" stroke="#ffffff" stroke-width="1.5" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<path d="M875 574 L935 620 H1000" stroke="#ffffff" stroke-width="1.5" fill="none"/>
-<text x="915" y="658" font-size="16" text-anchor="start">Gap = Clearance / 2</text>
-<text x="30" y="716" font-size="20" text-anchor="start">Adaptor ID = mating OD + Clearance</text>
-<text x="580" y="716" font-size="20" text-anchor="start">Adaptor OD = mating ID − Clearance</text>
-<text x="30" y="755" font-size="17" text-anchor="start">Source Clearance / Destination Clearance = total diameter allowance (sourceClearance / destinationClearance)</text>
-<text x="30" y="786" font-size="17" text-anchor="start">Example: 0.4 mm clearance gives a 0.2 mm radial gap per side. Gaps are exaggerated here.</text>
-<text x="30" y="821" font-size="16" text-anchor="start">Orange = mating part • blue = printed adaptor • end views at straight engagement, away from lead-ins</text>
-</g></svg>
+<text x="30" y="38" font-size="26">2 / Pipe Fit and Pipe Diameter</text>
+<text x="30" y="72" font-size="18">Measure the orange pipe where it touches the blue adaptor. The arrows show Pipe Diameter.</text>
+<g text-anchor="middle" font-size="22">
+<text x="275" y="121">Inner • adaptor fits inside</text>
+<text x="825" y="121">Outer • adaptor fits around</text>
+<g fill="none" stroke-width="26">
+<circle cx="275" cy="278" r="113" stroke="#be803a"/>
+<circle cx="275" cy="278" r="87" stroke="#247992"/>
+<circle cx="825" cy="278" r="87" stroke="#be803a"/>
+<circle cx="825" cy="278" r="113" stroke="#247992"/>
+</g>
+<path d="M175 278H375" stroke="white" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M725 278H925" stroke="white" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="275" y="263" font-size="18">Pipe ID</text>
+<text x="825" y="263" font-size="18">Pipe OD</text>
+<text x="275" y="448">Fixed adaptor OD = Pipe Diameter</text>
+<text x="825" y="448">Fixed adaptor ID = Pipe Diameter</text>
+<text x="275" y="484" font-size="19">Adaptor ID = Pipe Diameter &#8722; 2 &#215; Wall Thickness</text>
+<text x="825" y="484" font-size="19">Adaptor OD = Pipe Diameter + 2 &#215; Wall Thickness</text>
+</g></g></svg>

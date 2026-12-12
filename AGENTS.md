@@ -4,25 +4,32 @@ This file is for any coding assistant working in this repository. Read it alongs
 
 ## Project and files
 
-This is an OpenSCAD model for round vacuum/tool adaptors, with independent Source and Destination connections. Both dropdowns expose the same catalog. Source means flow from; Destination means flow to, not bottom/top. The larger calculated adaptor OD prints at the bottom; equal ODs put Source at the bottom.
+This is an OpenSCAD model for round vacuum/tool adaptors, with independent Source and Destination connections. Each end exposes only Pipe Fit and Pipe Diameter. Source means flow from and Destination means flow to. The larger calculated OD prints at the bottom. Equal ODs put Source at the bottom.
 
-- `pipe-adaptor.scad`: Customizer parameters, `connection_presets()` and geometry.
-- `docs/presets.md`: connection catalog, evidence and manufacturer links.
-- `tests/check_geometry.py`: Python-standard-library checks using an installed OpenSCAD CLI; verifies Customizer controls and rendered STL geometry.
-- `README.md`: user instructions, dimension illustrations and current check counts.
-- `docs/examples.json` and `docs/render_readme.py`: saved examples and transparent renders. Only regenerate if the change affects those examples.
+- `pipe-adaptor.scad` defines the Customizer and geometry.
+- `tests/check_geometry.py` checks the exported controls and rendered meshes.
+- `README.md` explains measurements and print settings. Keep its dimension guides and case counts current.
+- `docs/render_readme.py` generates `docs/examples.json` and transparent renders. Regenerate them when the examples change.
+- [Reference tables](docs/reference.md) collect published sizes and connection notes. The model takes direct measurements.
+- `docs/measurements/` holds detailed reports and supporting evidence for individual connections.
 
 ## Dimension rules
 
-- All lengths are mm; inches convert with exactly 25.4 mm/in. Angles are degrees.
-- Preset records are `[model ID, mating ID, mating OD, nominal size, evidence]`. The ID/OD describe the actual mating tool, adapter or hose cuff, not the printed adaptor.
-- Unknown catalog dimensions use `undef`. Custom measurement fields use 0 for unknown. Known ID must be smaller than known OD.
-- `inside` uses mating ID: adaptor OD = selected diameter - clearance; adaptor ID = adaptor OD - 2 * wall thickness.
-- `over` uses mating OD: adaptor ID = selected diameter + clearance; adaptor OD = adaptor ID + 2 * wall thickness.
-- Clearance is diametral; radial gap is half of it. Preset adjustment modifies the selected preset diameter before clearance. It is ignored for Custom measurements.
-- `allowNominalFallback` uses the nominal reference only when the selected catalog surface is unknown. With fallback disabled, an unknown selected surface must fail rather than invent a dimension.
-- Wall thickness is radial, including on the taper; default 3 mm. Straight engagement excludes the added 45-degree lead-in at each mouth.
-- Nominal port/hose compatibility does not establish an exact ID/OD pair. Never infer missing mating dimensions from adaptor wall thickness or copy the nominal size into both fields.
+- Use mm and degrees. Convert inches with 25.4 mm/in.
+- Inner fits inside the mating part. Its ID fixes the adaptor OD. Subtract twice the wall thickness for the adaptor ID.
+- Outer fits around the mating part. Its OD fixes the adaptor ID. Add twice the wall thickness for the adaptor OD.
+- Apply no offsets or nominal size substitutions. Keep Source Length and Destination Length under Print settings.
+- Wall thickness is radial throughout, including the taper, and defaults to 3 mm. Straight engagement excludes the added 45-degree lead-in on both edges. Lead-in must be less than half the wall thickness.
+
+## Updating confirmed measurements
+
+When someone confirms a working fit, add or update one row per connection in the README's [Confirmed measurements](README.md#confirmed-measurements) table. Keep the Customizer layout and defaults unchanged.
+
+1. Identify the exact model and mating end under **Connection**. Use **Pipe Fit** (`Inner` or `Outer`) and **Pipe Diameter (mm)** exactly as reported. Under **How it fits**, say which part slides inside the other.
+2. Attribute the confirmation to the person who reported it. Link any detailed measurement report. Keep unconfirmed sizes out of this table, even when another connection uses the same diameter.
+3. Label derived dimensions as calculated and state the wall thickness used. A working Pipe Diameter alone does not establish a caliper measurement of the mating part or a documented print test.
+
+The owner confirmed **Inner 57.75 mm** for the Bosch RA1181 Benchtop Router Table dust port and **Inner 101.6 mm** for the 4-inch dust collection hose. In the README example the Bosch is Source and the hose is Destination. The separate [RIDGID LA2520 report](docs/measurements/ridgid-la2520.md) also mentions 57.75 mm, but its physical fit remains unconfirmed.
 
 ## Evidence and scope
 
@@ -37,16 +44,11 @@ Use evidence notes consistently:
 - **Measured**: identified part, dated measurements with depths/method, and supporting photos or equivalent inspectable evidence.
 - **Print-fit tested**: a documented successful physical fit with settings, printer/material and tested fit direction. Simulation alone does not qualify.
 
-Nominal presets are welcome without a physical test. Attach measurement evidence to the PR or repository; a separate issue is unnecessary. Preserve raw measurements independently of printer adjustments. Never invent an issue/PR URL; cite the manufacturer source or a real repository evidence file until a PR link exists. Do not relabel existing presets without evidence.
+Attach measurement evidence to the PR or repository. Keep raw measurements separate from dimensions chosen for printing. Do not turn nominal references into model defaults.
 
-## Adding or updating a preset
+## Changing the model
 
-1. Read the current SCAD catalog and tests before editing. Preserve existing work, stable model IDs and defaults; a preset contribution should not change geometry or redesign the UI.
-2. Add the catalog record and matching entries to **both** `sourceModel` and `destinationModel` dropdown comments, in the same order. Use a readable label naming the model, connection and nominal status where applicable.
-3. Update `docs/presets.md` with ID, OD, nominal size, evidence, date and connection limitations. Update README coverage if useful. Keep evidence accessible without a maintainer doing fresh research.
-4. Update independent expected values in `tests/check_geometry.py`; do not derive test expectations from the SCAD catalog. `ALL_PRESETS` order must match the dropdowns. Brand dictionaries currently feed that combined catalog.
-5. For known ID/OD data, update `resolved_settings()` to select the correct surface instead of always using nominal size. The current PVC preset demonstrates fit-dependent expectations. Partial pairs need explicit cases for the known surface, unknown-surface strict failure and fallback (if a nominal reference exists). Do not treat a record with no nominal size as Custom just because the existing helper uses `None` for Custom entries.
-6. Check new options on both ends with both fit directions. Nominal-only entries also need strict-mode rejection coverage. Retain the existing geometry and invalid-input checks rather than weakening them to make a new entry pass.
+Read the SCAD and tests before editing. Keep independent expected dimensions in the tests. Cover both ends, both fits, changes in wall thickness, print orientation and test pieces. Preserve invalid-input checks for the supported controls.
 
 ## Validation and handoff
 
@@ -61,4 +63,4 @@ On Windows, supply the installed `openscad.exe` path in quotes. The test script 
 
 For documentation-only changes, check local links, stale references and formatting; no geometry rerun is needed. Existing README illustrations have transparent backgrounds and plain white text without shadows; preserve that style if editing them.
 
-End with a concise summary of the change, evidence, checks and remaining limitations suitable for `.github/pull_request_template.md`. The contributor reviews and submits the completed PR; maintainer review should not require implementing the proposed preset.
+End with a concise summary of the change, evidence, checks and remaining limitations suitable for `.github/pull_request_template.md`. The contributor reviews and submits the completed PR; maintainer review should not require implementing the proposed change.

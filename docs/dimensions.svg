@@ -4,8 +4,8 @@
 <g font-family="Segoe UI, Arial, sans-serif" fill="white">
 <text x="30" y="38" font-size="26" text-anchor="start">1 / Adaptor lengths and transition</text>
 <text x="30" y="70" font-size="17" text-anchor="start">Example orientation: Source above Destination. Larger adaptor OD always prints at the bottom.</text>
-<path d="M296 150 H344 L332 162 V270 L252 450 V570 H228 L216 558 V450 L296 270 V150 Z" stroke="#73d7ee" stroke-width="2" fill="#216377"/>
-<path d="M464 150 H512 V270 L592 450 V558 L580 570 H556 V450 L476 270 V162 Z" stroke="#73d7ee" stroke-width="2" fill="#216377"/>
+<path d="M308 150 H344 L332 162 V270 L252 450 V558 L240 570 H228 L216 558 V450 L296 270 V162 Z" stroke="#73d7ee" stroke-width="2" fill="#216377"/>
+<path d="M464 150 H500 L512 162 V270 L592 450 V558 L580 570 H568 L556 558 V450 L476 270 V162 Z" stroke="#73d7ee" stroke-width="2" fill="#216377"/>
 <path d="M404 130 V585" stroke="#73d7ee" stroke-width="1.5" fill="none" stroke-dasharray="6 6"/>
 <path d="M520 150 H655" stroke="#ffffff" stroke-width="1.5" fill="none" stroke-dasharray="6 6"/>
 <path d="M520 162 H655" stroke="#ffffff" stroke-width="1.5" fill="none" stroke-dasharray="6 6"/>

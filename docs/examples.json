@@ -1,43 +1,51 @@
 {
   "fileFormatVersion": "1",
   "parameterSets": {
-    "Festool ETS to 4-inch pipe": {
-      "allowNominalFallback": "true",
-      "sourceFit": "over",
-      "destinationFit": "inside",
+    "40 mm port to 4 inch hose": {
+      "sourcePipeFit": "outer",
+      "destinationPipeFit": "inner",
       "sourceLength": "26",
       "destinationLength": "26",
-      "sourceClearance": "0.4",
-      "destinationClearance": "0.4",
-      "sourcePresetAdjustment": "0",
-      "destinationPresetAdjustment": "0",
       "wallThickness": "3",
       "leadIn": "0.6",
       "transitionLength": "0",
       "transitionAngle": "26.565051177078",
       "renderSegments": "120",
       "outputMode": "adaptor",
-      "sourceModel": "festool_ets",
-      "destinationModel": "pipe_4"
+      "sourcePipeDiameter": "40",
+      "destinationPipeDiameter": "101.6"
     },
-    "RYOBI PBLCS300 to RIDGID LA2520": {
-      "allowNominalFallback": "true",
-      "sourceFit": "over",
-      "destinationFit": "inside",
+    "32 mm port to 50 mm port": {
+      "sourcePipeFit": "outer",
+      "destinationPipeFit": "outer",
       "sourceLength": "26",
       "destinationLength": "26",
-      "sourceClearance": "0.4",
-      "destinationClearance": "0.4",
-      "sourcePresetAdjustment": "0",
-      "destinationPresetAdjustment": "0",
       "wallThickness": "3",
       "leadIn": "0.6",
       "transitionLength": "0",
       "transitionAngle": "26.565051177078",
       "renderSegments": "120",
       "outputMode": "adaptor",
-      "sourceModel": "ryobi_pblcs300_125",
-      "destinationModel": "ridgid_la2520"
+      "sourcePipeDiameter": "32",
+      "destinationPipeDiameter": "50"
+    },
+    "Bosch RA1181 fit gauge": {
+      "sourcePipeFit": "inner",
+      "destinationPipeFit": "inner",
+      "sourceLength": "26",
+      "destinationLength": "26",
+      "wallThickness": "3",
+      "leadIn": "0.6",
+      "transitionLength": "0",
+      "transitionAngle": "26.565051177078",
+      "renderSegments": "120",
+      "outputMode": "gauge",
+      "sourcePipeDiameter": "57.75",
+      "destinationPipeDiameter": "101.6",
+      "gaugeEnd": "source",
+      "gaugeCount": "5",
+      "gaugeStep": "0.25",
+      "gaugeHeight": "8"
     }
   }
 }

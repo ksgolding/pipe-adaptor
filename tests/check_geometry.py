@@ -16,104 +16,12 @@ import tempfile
 
 
 SOURCE = Path(__file__).resolve().parents[1] / 'pipe-adaptor.scad'
-DEFAULTS = dict(sourceDiameter=46.6, sourceFit='over', sourceLength=26,
-                sourceClearance=0.4, destinationDiameter=101.6, destinationFit='inside',
-                destinationLength=26, destinationClearance=0.4, wallThickness=3,
+DEFAULTS = dict(sourcePipeDiameter=46.6, sourcePipeFit='outer', sourceLength=26,
+                destinationPipeDiameter=101.6, destinationPipeFit='inner',
+                destinationLength=26, wallThickness=3,
                 leadIn=0.6, transitionLength=0, transitionAngle=26.565051177078,
-                renderSegments=120, outputMode='adaptor')
-
-# Expected nominal values, independent of the SCAD lookup implementation.
-PRESETS = {
-    "source": {
-        "custom": None,
-        "festool_ets": 27,
-        "festool_ts55_d27": 27,
-        "festool_ts55_d36": 36,
-        "festool_kapex_d36": 36,
-        "ryobi_pblcs300_125": 31.75,
-        "ryobi_pblcs300_1875": 47.625,
-        "ridgid_r4512": 101.6,
-        "dewalt_dwe7491rs": 63.5,
-        "dewalt_miter_150": 38.1,
-        "stanley_measured": None
-    },
-    "destination": {
-        "custom": None,
-        "pvc_sch40_4": 101.6,
-        "pipe_4": 101.6,
-        "dust_4": 101.6,
-        "shopvac_125": 31.75,
-        "generic_1875": 47.625,
-        "generic_250": 63.5,
-        "festool_d27": 27,
-        "festool_d36": 36,
-        "ryobi_a32vh05": 47.625,
-        "stanley_sl18116p": 31.75,
-        "stanley_sl18191p": 47.625,
-        "ridgid_la2520": 63.5,
-        "ridgid_la2570": 47.625,
-        "dewalt_dxv09p": 47.625
-    }
-}
-
-
-
-
-ALL_PRESETS = dict(PRESETS['source'], **PRESETS['destination'])
-# Milwaukee published hose/adapter references; no exact mating ID/OD is established.
-MILWAUKEE_PRESETS = {
-    "milwaukee_0880": 31.75,
-    "milwaukee_0960": 31.75,
-    "milwaukee_0970": 31.75,
-    "milwaukee_0910": 47.625,
-    "milwaukee_0920": 47.625,
-    "milwaukee_0930": 63.5,
-    "milwaukee_2831_1875": 47.625,
-    "milwaukee_2648_125": 31.75,
-    "milwaukee_2648_1875": 47.625,
-    "milwaukee_2648_250": 63.5,
-    "milwaukee_2837_125": 31.75,
-    "milwaukee_2837_1875": 47.625,
-    "milwaukee_2837_250": 63.5,
-}
-ALL_PRESETS.update(MILWAUKEE_PRESETS)
-KREG_PRESETS = {
-    "kreg_kptedge100b_125": 31.75,
-    "kreg_kptwdv026b_125": 31.75,
-    "kreg_kptwdv026b_36": 36,
-}
-ALL_PRESETS.update(KREG_PRESETS)
-PRESETS = {'source': ALL_PRESETS, 'destination': ALL_PRESETS}
-
-
-def ui_settings(overrides):
-    result = dict(overrides)
-    for end in ('source', 'destination'):
-        if end+'Diameter' in result:
-            value = result.pop(end+'Diameter')
-            fit = result.get(end+'Fit', DEFAULTS[end+'Fit'])
-            chosen = 'InnerDiameter' if fit == 'inside' else 'OuterDiameter'
-            other = 'OuterDiameter' if fit == 'inside' else 'InnerDiameter'
-            result[end+chosen] = value
-            result.setdefault(end+other, 0)
-    return result
-
-
-def resolved_settings(overrides):
-    p = dict(DEFAULTS, **ui_settings(overrides))
-    for end in ('source', 'destination'):
-        model = p.get(end+'Model', 'custom')
-        nominal = PRESETS[end][model]
-        fit = p[end+'Fit']
-        if model == 'pvc_sch40_4':
-            diameter = 102.2604 if fit == 'inside' else 114.3
-        elif nominal is not None:
-            diameter = nominal
-        else:
-            fallback = (40.6 if fit == 'inside' else 46.6) if end == 'source' else (101.6 if fit == 'inside' else 107.6)
-            diameter = p.get(end+('InnerDiameter' if fit == 'inside' else 'OuterDiameter'), fallback)
-        p[end+'Diameter'] = diameter + (p.get(end+'PresetAdjustment', 0) if nominal is not None else 0)
-    return p
+                previewSegments=60, renderSegments=120, outputMode='adaptor',
+                gaugeEnd='source', gaugeCount=5, gaugeStep=0.25, gaugeHeight=8)
 
 
 def read_mesh(path):
@@ -177,9 +85,9 @@ def check_section(faces, z, inner, outer, segments):
 
 
 def end_spec(p, name):
-    measured, clearance = p[name+'Diameter'], p[name+'Clearance']
-    od = measured-clearance if p[name+'Fit'] == 'inside' else measured+clearance+2*p['wallThickness']
-    return (od, p[name+'Length'], p[name+'Fit'], name)
+    reference = p[name+'PipeDiameter']
+    od = reference if p[name+'PipeFit'] == 'inner' else reference+2*p['wallThickness']
+    return (od, p[name+'Length'], p[name+'PipeFit'], name)
 
 
 def verify_dimensions(faces, p):
@@ -221,9 +129,51 @@ def verify_dimensions(faces, p):
     if c:
         for end, bottom in ends:
             z = c/2 if bottom else height-c/2
-            inner = end[0]/2-wall + (c/2 if end[2] == 'over' else 0)
-            outer = end[0]/2 - (c/2 if end[2] == 'inside' else 0)
+            inner = end[0]/2-wall + c/2
+            outer = end[0]/2 - c/2
             check_section(faces, z, inner, outer, segments)
+
+
+def verify_gauge(faces, p):
+    count, height = p['gaugeCount'], p['gaugeHeight']
+    wall, lead = p['wallThickness'], p['leadIn']
+    end = p['gaugeEnd']
+    centre = p[end+'PipeDiameter']
+    inner_fit = p[end+'PipeFit'] == 'inner'
+    # Find each separate ring by following mesh edges, independent of grid spacing.
+    neighbours = defaultdict(set)
+    for face in faces:
+        for v in face:
+            neighbours[v].update(face)
+    parts = []
+    while neighbours:
+        todo = [next(iter(neighbours))]
+        vertices = set()
+        while todo:
+            v = todo.pop()
+            if v not in vertices:
+                vertices.add(v)
+                todo.extend(neighbours.pop(v))
+        parts.append([f for f in faces if f[0] in vertices])
+    assert len(parts) == count
+    sizes = []
+    for part in parts:
+        vertices = {v for f in part for v in f}
+        assert min(v[2] for v in vertices) == 0 and max(v[2] for v in vertices) == height
+        # The circular wall above the label tab determines the ring centre.
+        rim = {(x, y) for x, y, z in vertices if z == height}
+        x, y = (sum(axis)/len(rim) for axis in zip(*rim))
+        local = [tuple((a-x, b-y, z) for a, b, z in face) for face in part]
+        radius = max(math.hypot(a-x, b-y) for a, b, z in vertices if z > 1.6)
+        sizes.append(2 * (radius if inner_fit else radius-wall))
+        check_section(local, (1.6+height-lead)/2, radius-wall, radius, p['renderSegments'])
+        if lead:
+            check_section(local, height-lead/2, radius-wall+lead/2, radius-lead/2, p['renderSegments'])
+        # Engraving must leave a solid floor and stay clear of the bore.
+        assert any(b < y-radius and 0 < z < 1.6 for a, b, z in vertices)
+        assert min(math.hypot(a-x, b-y) for a, b, z in vertices) >= radius-wall-0.0001
+    for i, size in enumerate(sorted(sizes)):
+        assert abs(size - (centre + (i-count//2)*p['gaugeStep'])) < 0.0001, sizes
 
 
 def main():
@@ -233,112 +183,78 @@ def main():
     if not args.openscad:
         parser.error('OpenSCAD not on PATH; pass --openscad')
     valid = [('defaults', {}), ('no_lead_in', dict(leadIn=0)),
-             ('equal', dict(sourceFit='inside', sourceDiameter=101.6, sourceLength=15, destinationLength=37)),
-             ('equal_no_lead', dict(sourceFit='inside', sourceDiameter=101.6, leadIn=0, transitionLength=20)),
+             ('equal', dict(sourcePipeFit='inner', sourcePipeDiameter=101.6, sourceLength=15, destinationLength=37)),
+             ('equal_no_lead', dict(sourcePipeFit='inner', sourcePipeDiameter=101.6, leadIn=0, transitionLength=20)),
              ('transition_override', dict(transitionLength=10)),
              ('transition_angle', dict(transitionAngle=45)),
-             ('worked_example', dict(sourceDiameter=40, destinationDiameter=64, sourceClearance=0.4, destinationClearance=0.4))]
-    for a, b, reverse in itertools.product(('inside', 'over'), ('inside', 'over'), (False, True)):
-        valid.append((f'fits_{a}_{b}_{reverse}', dict(sourceFit=a, destinationFit=b,
-                      sourceDiameter=80 if reverse else 40, destinationDiameter=40 if reverse else 80,
-                      sourceLength=17, destinationLength=31, sourceClearance=0.4, destinationClearance=0.2)))
+             ('worked_example', dict(sourcePipeDiameter=40, destinationPipeDiameter=64))]
+    for a, b, reverse in itertools.product(('inner', 'outer'), ('inner', 'outer'), (False, True)):
+        valid.append((f'fits_{a}_{b}_{reverse}', dict(sourcePipeFit=a, destinationPipeFit=b,
+                      sourcePipeDiameter=80 if reverse else 40, destinationPipeDiameter=40 if reverse else 80,
+                      sourceLength=17, destinationLength=31)))
     for mode, reverse, chamfer in itertools.product(('both', 'source', 'destination'), (False, True), (0, 0.6)):
         valid.append((f'test_{mode}_{reverse}_{chamfer}', dict(outputMode=mode,
-                      sourceDiameter=120 if reverse else 46.6, sourceLength=17, destinationLength=31, leadIn=chamfer)))
+                      sourcePipeDiameter=120 if reverse else 46.6, sourceLength=17, destinationLength=31, leadIn=chamfer)))
     invalid = [dict(wallThickness=0), dict(wallThickness=-1), dict(leadIn=3), dict(leadIn=-1),
-               dict(sourceDiameter=0), dict(destinationDiameter=0), dict(sourceLength=0), dict(destinationLength=-1),
-               dict(sourceClearance=-1), dict(destinationClearance=-1), dict(destinationDiameter=5),
-               dict(sourceFit='invalid'), dict(destinationFit='invalid'), dict(outputMode='invalid'),
+               dict(sourcePipeDiameter=0), dict(destinationPipeDiameter=0), dict(sourceLength=0), dict(destinationLength=-1),
+               dict(destinationPipeDiameter=5),
+               dict(sourcePipeFit='invalid'), dict(destinationPipeFit='invalid'), dict(outputMode='invalid'),
                dict(transitionLength=-1), dict(transitionAngle=0), dict(transitionAngle=90),
                dict(renderSegments=12), dict(previewSegments=24.5),
-               dict(sourceFit='inside', sourceClearance=100), dict(destinationClearance=100)]
-    for end, catalog in PRESETS.items():
-        for preset in catalog:
-            for fit in ('inside', 'over'):
-                valid.append((f'preset_{end}_{preset}_{fit}',
-                              {end+'Model': preset, end+'Fit': fit, 'allowNominalFallback': preset not in ('custom', 'stanley_measured', 'pvc_sch40_4')}))
+               dict(leadIn=1.5)]
+    for end in ('source', 'destination'):
+        invalid.append({end+'PipeFit': 'inner', end+'PipeDiameter': 6})
+        for fit in ('inner', 'outer'):
+            for diameter in (-1, 'bad'):
+                invalid.append({end+'PipeFit': fit, end+'PipeDiameter': diameter})
+    for a, b, wall, mode in itertools.product(('inner', 'outer'), ('inner', 'outer'),
+                                              (1.5, 3, 4), ('adaptor', 'both')):
+        # The larger printed end can change when the wall grows.
+        valid.append((f'wall_{a}_{b}_{wall}_{mode}',
+                      dict(sourcePipeFit=a, destinationPipeFit=b, sourcePipeDiameter=57.75,
+                           destinationPipeDiameter=62.75, wallThickness=wall, outputMode=mode,
+                           sourceLength=19, destinationLength=33)))
+    valid += [('equal_mixed_fit', dict(sourcePipeDiameter=95.6, outputMode='both')),
+              ('small_outer_bore', dict(sourcePipeDiameter=5)),
+              ('four_inch_source', dict(sourcePipeFit='inner', sourcePipeDiameter=101.6,
+                                        destinationPipeFit='outer', destinationPipeDiameter=40))]
     valid += [
-        ('preset_adjustments', dict(allowNominalFallback=True, sourceModel='festool_ets', sourcePresetAdjustment=1.25,
-          sourceClearance=0.4, destinationModel='ridgid_la2520', destinationPresetAdjustment=-6.0,
-          destinationClearance=0.2, sourceLength=19, destinationLength=33, outputMode='both')),
-        ('preset_ignores_custom_size', dict(allowNominalFallback=True, sourceModel='festool_ts55_d36', sourceDiameter=0,
-          destinationModel='dust_4', destinationDiameter=0)),
-        ('custom_ignores_adjustment', dict(allowNominalFallback=True, sourceModel='custom', sourcePresetAdjustment=-200,
-          destinationModel='custom', destinationPresetAdjustment=200)),
-        ('measured_stanley', dict(allowNominalFallback=True, sourceModel='stanley_measured', sourceDiameter=42.3,
-          sourcePresetAdjustment=15, outputMode='source'))
+        ('gauge_bosch', dict(outputMode='gauge', sourcePipeFit='inner', sourcePipeDiameter=57.75)),
+        ('gauge_outer', dict(outputMode='gauge', gaugeCount=3, gaugeHeight=5, gaugeStep=0.1)),
+        ('gauge_fractional_inch', dict(outputMode='gauge', sourcePipeDiameter=47.625, gaugeCount=3)),
+        ('gauge_hose', dict(outputMode='gauge', gaugeEnd='destination', gaugeCount=1,
+                            wallThickness=0.5, leadIn=0, renderSegments=25)),
+        ('gauge_destination_outer', dict(outputMode='gauge', gaugeEnd='destination',
+             destinationPipeFit='outer', destinationPipeDiameter=12, gaugeCount=9,
+             gaugeStep=0.5, wallThickness=1.5, gaugeHeight=4)),
+        ('gauge_settings_inactive', dict(gaugeCount=4, gaugeStep=0)),
     ]
-    valid += [
-        ('independent_connections', dict(allowNominalFallback=True, sourceModel='dewalt_dwe7491rs', destinationModel='festool_d27',
-          sourcePresetAdjustment=2, destinationPresetAdjustment=-1,
-          sourceLength=19, destinationLength=31, sourceClearance=0.2, destinationClearance=0.6,
-          sourceFit='inside', destinationFit='over', outputMode='both'))
-    ]
-    valid += [
-        ('hose_to_tool', dict(allowNominalFallback=True, sourceModel='ridgid_la2520', destinationModel='festool_ets',
-          sourceLength=17, destinationLength=33)),
-        ('same_model_different_fits', dict(allowNominalFallback=True, sourceModel='festool_d36', destinationModel='festool_d36',
-          sourcePresetAdjustment=2, destinationPresetAdjustment=-1,
-          sourceLength=19, destinationLength=31, sourceClearance=0.2, destinationClearance=0.6,
-          sourceFit='inside', destinationFit='over', outputMode='both'))
-    ]
-    invalid += [dict(allowNominalFallback=True, sourceModel='unknown'), dict(allowNominalFallback=True, destinationModel='unknown'),
-                dict(allowNominalFallback=True, sourceModel='festool_ets', sourcePresetAdjustment=-27),
-                dict(allowNominalFallback=True, destinationModel='dust_4', destinationPresetAdjustment=-102),
-                dict(sourcePresetAdjustment='invalid'), dict(destinationPresetAdjustment='invalid'),
-                dict(allowNominalFallback=True, sourceModel='stanley_measured', sourceDiameter=0)]
-    valid += [
-        ('nominal_default_enabled', dict(sourceModel='festool_ets', destinationModel='ridgid_la2520')),
-        ('paired_custom_inside', dict(sourceInnerDiameter=30, sourceOuterDiameter=40,
-          destinationInnerDiameter=60, destinationOuterDiameter=75, sourceFit='inside', destinationFit='inside')),
-        ('paired_custom_over', dict(sourceInnerDiameter=30, sourceOuterDiameter=40,
-          destinationInnerDiameter=60, destinationOuterDiameter=75, sourceFit='over', destinationFit='over')),
-        ('one_known_surface', dict(sourceInnerDiameter=0, sourceOuterDiameter=40,
-          destinationInnerDiameter=60, destinationOuterDiameter=0)),
-        ('paired_preset_inside', dict(sourceModel='pvc_sch40_4', destinationModel='pvc_sch40_4',
-          sourceFit='inside', destinationFit='inside', sourcePresetAdjustment=0.1)),
-        ('paired_preset_over', dict(sourceModel='pvc_sch40_4', destinationModel='pvc_sch40_4',
-          sourceFit='over', destinationFit='over', wallThickness=2, leadIn=0.5)),
-        ('paired_preset_ignores_custom', dict(sourceModel='pvc_sch40_4', sourceInnerDiameter=999,
-          sourceOuterDiameter=1)),
-    ]
-    invalid += [
-        dict(allowNominalFallback=False, sourceModel='festool_ets'), dict(allowNominalFallback=False, destinationModel='ridgid_la2520'),
-        dict(sourceInnerDiameter=50, sourceOuterDiameter=40),
-        dict(destinationInnerDiameter=80, destinationOuterDiameter=80),
-        dict(sourceInnerDiameter=-1), dict(destinationOuterDiameter=-1),
-        dict(sourceInnerDiameter='bad'), dict(destinationOuterDiameter='bad'),
-        dict(sourceOuterDiameter=0), dict(destinationInnerDiameter=0),
-        dict(allowNominalFallback='yes'),
-        dict(sourceModel='pvc_sch40_4', sourceFit='inside', sourcePresetAdjustment=20),
-        dict(destinationModel='pvc_sch40_4', destinationFit='over', destinationPresetAdjustment=-20),
-    ]
-    # Nominal-only Milwaukee and Kreg presets must reject either fit in strict mode.
-    for end, model, fit in itertools.product(('source', 'destination'), dict(MILWAUKEE_PRESETS, **KREG_PRESETS), ('inside', 'over')):
-        invalid.append({end+'Model': model, end+'Fit': fit, 'allowNominalFallback': False})
+    invalid += [dict(outputMode='gauge', **case) for case in (
+        dict(gaugeEnd='both'), dict(gaugeCount=4), dict(gaugeCount=11), dict(gaugeStep=0),
+        dict(gaugeHeight=3), dict(leadIn=1.5), dict(sourcePipeDiameter=0.5),
+        dict(sourcePipeFit='inner', sourcePipeDiameter=6.5))]
     with tempfile.TemporaryDirectory(prefix='pipe-adaptor-tests-') as directory:
-        # Verify OpenSCAD actually exposes both catalogs as Customizer dropdowns.
         params = Path(directory)/'ui.param'
         result = subprocess.run([args.openscad, '-o', str(params), str(SOURCE)],
                                 capture_output=True, text=True, timeout=60)
         assert result.returncode == 0 and 'ERROR:' not in result.stderr, result.stderr
         fields = {p['name']: p for p in json.loads(params.read_text())['parameters']}
-        suffixes = ['Model', 'Fit', 'InnerDiameter', 'OuterDiameter', 'Length', 'Clearance', 'PresetAdjustment']
+        assert set(fields) == set(DEFAULTS), fields.keys()
+        assert 'gauge' in [o['value'] for o in fields['outputMode']['options']]
+        assert [o['value'] for o in fields['gaugeEnd']['options']] == ['source', 'destination']
+        assert all(f['group'] == 'Fit Gauge' for k, f in fields.items() if k.startswith('gauge'))
         for end, group in [('source', 'Source'), ('destination', 'Destination')]:
             controls = [p['name'] for p in fields.values() if p['group'] == group]
-            assert controls == [end+suffix for suffix in suffixes], controls
-            field = fields[end+'Model']
-            assert field['initial'] == 'custom'
-            assert [x['value'] for x in field['options']] == list(ALL_PRESETS)
-        assert fields['allowNominalFallback']['initial'] is True
-        assert fields['sourceModel']['options'] == fields['destinationModel']['options']
-        assert not any('Brand' in name or 'FestoolModel' in name for name in fields)
+            assert controls == [end+'PipeFit', end+'PipeDiameter'], controls
+            options = fields[end+'PipeFit']['options']
+            assert [item['value'] for item in options] == ['inner', 'outer']
+            assert fields[end+'Length']['group'] == 'Print settings'
         print('PASS matching Source and Destination controls')
         target = Path(directory)/'case.stl'
         for name, overrides in valid + [(f'invalid_{i}', v) for i, v in enumerate(invalid)]:
             target.unlink(missing_ok=True)
             command = [args.openscad, '-o', str(target), '--export-format', 'binstl']
-            for key, value in ui_settings(overrides).items():
+            for key, value in overrides.items():
                 command += ['-D', f'{key}={json.dumps(value)}']
             result = subprocess.run(command+[str(SOURCE)], capture_output=True, text=True, timeout=60)
             log = result.stdout+result.stderr
@@ -348,9 +264,13 @@ def main():
             else:
                 assert result.returncode == 0 and 'ERROR:' not in log and 'WARNING:' not in log, (name, log)
                 faces = read_mesh(target)
-                settings = resolved_settings(overrides)
-                verify_topology(faces, 2 if settings['outputMode'] == 'both' else 1)
-                verify_dimensions(faces, settings)
+                settings = dict(DEFAULTS, **overrides)
+                if settings['outputMode'] == 'gauge':
+                    verify_topology(faces, settings['gaugeCount'])
+                    verify_gauge(faces, settings)
+                else:
+                    verify_topology(faces, 2 if settings['outputMode'] == 'both' else 1)
+                    verify_dimensions(faces, settings)
             print('PASS', name)
     print(f'Passed {len(valid)} rendered geometry cases and {len(invalid)} invalid-input cases.')
 

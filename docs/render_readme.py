@@ -12,14 +12,16 @@ import tempfile
 import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
-COMMON = dict(allowNominalFallback=True, sourceFit='over', destinationFit='inside', sourceLength=26,
-              destinationLength=26, sourceClearance=0.4, destinationClearance=0.4,
-              sourcePresetAdjustment=0, destinationPresetAdjustment=0,
-              wallThickness=3, leadIn=0.6, transitionLength=0,
+COMMON = dict(sourcePipeFit='outer', destinationPipeFit='inner', sourceLength=26,
+              destinationLength=26, wallThickness=3, leadIn=0.6, transitionLength=0,
               transitionAngle=26.565051177078, renderSegments=120, outputMode='adaptor')
 EXAMPLES = {
-    'Festool ETS to 4-inch pipe': dict(COMMON, sourceModel='festool_ets', destinationModel='pipe_4'),
-    'RYOBI PBLCS300 to RIDGID LA2520': dict(COMMON, sourceModel='ryobi_pblcs300_125', destinationModel='ridgid_la2520'),
+    '40 mm port to 4 inch hose': dict(COMMON, sourcePipeDiameter=40, destinationPipeDiameter=101.6),
+    '32 mm port to 50 mm port': dict(COMMON, sourcePipeDiameter=32, destinationPipeDiameter=50,
+                                     destinationPipeFit='outer'),
+    'Bosch RA1181 fit gauge': dict(COMMON, sourcePipeFit='inner', sourcePipeDiameter=57.75,
+                                   destinationPipeDiameter=101.6, outputMode='gauge',
+                                   gaugeEnd='source', gaugeCount=5, gaugeStep=0.25, gaugeHeight=8),
 }
 
 
@@ -45,7 +47,7 @@ def render_mesh(mesh, output, color):
     data = mesh.read_bytes()
     count, = struct.unpack_from('<I', data, 80)
     assert len(data) == 84+count*50
-    view = unit((4, -6, 4.8))
+    view = unit((0, -2, 7) if output.name == 'fit-gauge.png' else (4, -6, 4.8))
     right = unit(cross((0, 0, 1), view))
     up = cross(view, right)
     light = unit((-3, -5, 8))
@@ -57,6 +59,9 @@ def render_mesh(mesh, output, color):
                             tuple(vertices[2][j]-vertices[0][j] for j in range(3))))
         projected = [(dot(v, right), dot(v, up), dot(v, view)) for v in vertices]
         shade = 0.46+0.54*max(0, dot(normal, light))
+        # Darken the recessed lettering so the engraved sizes read in a top view.
+        if output.name == 'fit-gauge.png' and all(abs(v[2]-1.0) < 1e-5 for v in vertices):
+            shade *= 0.18
         rgb = tuple(round(channel*shade) for channel in color)
         faces.append((projected, rgb))
     xs = [p[0] for f, _ in faces for p in f]
@@ -98,8 +103,9 @@ def main():
     (ROOT/'docs/examples.json').write_text(json.dumps({'fileFormatVersion': '1',
         'parameterSets': {name: {k: (str(v).lower() if isinstance(v, bool) else str(v)) for k, v in settings.items()} for name, settings in EXAMPLES.items()}}, indent=2)+'\n', encoding='utf-8', newline='\n')
     cases = [('adaptor-transparent.png', {}, (48, 159, 190)),
-             ('festool-to-4-inch.png', EXAMPLES['Festool ETS to 4-inch pipe'], (98, 184, 66)),
-             ('ryobi-to-ridgid.png', EXAMPLES['RYOBI PBLCS300 to RIDGID LA2520'], (235, 145, 48))]
+             ('port-to-4-inch.png', EXAMPLES['40 mm port to 4 inch hose'], (98, 184, 66)),
+             ('two-outer-fits.png', EXAMPLES['32 mm port to 50 mm port'], (235, 145, 48)),
+             ('fit-gauge.png', EXAMPLES['Bosch RA1181 fit gauge'], (48, 159, 190))]
     with tempfile.TemporaryDirectory(prefix='adaptor-readme-') as temp:
         mesh = Path(temp)/'model.stl'
         for name, settings, color in cases:
