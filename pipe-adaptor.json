@@ -1,0 +1,24 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "New set 1": {
+            "destinationLength": "26",
+            "destinationPipeDiameter": "101.59999999999999",
+            "destinationPipeFit": "inner",
+            "gaugeCount": "5",
+            "gaugeEnd": "source",
+            "gaugeHeight": "8",
+            "gaugeStep": "0.25",
+            "leadIn": "0.59999999999999998",
+            "outputMode": "adaptor",
+            "previewSegments": "60",
+            "renderSegments": "160",
+            "sourceLength": "26",
+            "sourcePipeDiameter": "57.75",
+            "sourcePipeFit": "inner",
+            "transitionAngle": "26.565051177078001",
+            "transitionLength": "0",
+            "wallThickness": "3"
+        }
+    }
+}
