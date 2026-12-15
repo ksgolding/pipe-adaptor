@@ -30,6 +30,13 @@ With **Inner** fit, Pipe Diameter fixes the adaptor's OD. At the default **Wall 
 
 [Share a confirmed measurement](CONTRIBUTING.md) with the exact connection, Pipe Fit, Pipe Diameter, Wall Thickness and how the printed part fit.
 
+### Bosch RA1181 to 4-inch hose downloads
+
+- [Download the adaptor STL](https://github.com/ksgolding/pipe-adaptor/raw/5e700ca464e9086aa6e32aba5d22d08b98bae7d0/BOSCH%20Router%20Table%20adaptor.stl) to open directly in your slicer.
+- [Download the OpenSCAD settings (JSON)](https://github.com/ksgolding/pipe-adaptor/raw/5e700ca464e9086aa6e32aba5d22d08b98bae7d0/pipe-adaptor.json) and [matching model (SCAD)](https://github.com/ksgolding/pipe-adaptor/raw/5e700ca464e9086aa6e32aba5d22d08b98bae7d0/pipe-adaptor.scad) to customize the adaptor.
+
+Save `pipe-adaptor.json` and `pipe-adaptor.scad` in the same folder. Open the SCAD file in OpenSCAD and select **New set 1** in the Customizer to load the Bosch settings.
+
 ## Measure and print
 
 1. Measure the straight part of each connection with calipers in two directions and at several depths. Check how far the adaptor can slide on. Published hose sizes can differ from the cuff you have.
