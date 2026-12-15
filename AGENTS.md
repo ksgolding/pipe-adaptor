@@ -2,6 +2,14 @@
 
 This file is for any coding assistant working in this repository. Read it alongside [CONTRIBUTING.md](CONTRIBUTING.md). Deliver a focused, reviewable pull request with the implementation, evidence and validation together. No issue or maintainer pre-approval is required. Do not open issues, publish branches or submit PRs unless the contributor asks you to.
 
+## When to edit the SCAD file
+
+**Leave `pipe-adaptor.scad` unchanged when adding or correcting a tool, hose, measurement or fit report.** Edit it only when the requested work requires a change to the model itself, such as fixing a geometry bug or adding a feature.
+
+Use **Pipe Fit** and **Pipe Diameter** directly on each end. Inner fixes the adaptor OD and Outer fixes its ID. For a particular build, use Customizer settings, a saved JSON parameter set or OpenSCAD command-line overrides. Do not add brand dropdowns, hard-coded sizes, automatic offsets or nominal-size lookups to accommodate a connection.
+
+Record confirmed fits in the README, supporting measurements in `docs/measurements/` and published sizes in `docs/reference.md`. If a fit is uncertain, use **Fit Gauge** and a full-depth test piece before reporting it as confirmed.
+
 ## Project and files
 
 This is an OpenSCAD model for round vacuum/tool adaptors, with independent Source and Destination connections. Each end exposes only Pipe Fit and Pipe Diameter. Source means flow from and Destination means flow to. The larger calculated OD prints at the bottom. Equal ODs put Source at the bottom.
