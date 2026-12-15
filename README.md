@@ -1,8 +1,10 @@
 # Pipe adaptor
 
-Make a round adaptor for a tool, vacuum or dust collection hose. Measure each connection, choose how the adaptor fits and enter one diameter per end in [pipe-adaptor.scad](pipe-adaptor.scad). OpenSCAD builds the wall inward or outward to keep the surface that touches your part at the size you entered.
+Make a round adaptor for a tool, vacuum or dust collection hose in OpenSCAD. Choose how each end fits and enter one diameter. The model builds the wall inward or outward so the surface that touches your part stays at the size you entered.
 
-See the [Dimension reference](docs/reference.md) for published tool, vacuum and hose sizes and suggested Fit Gauge ranges.
+- **Print the Bosch RA1181 adaptor** with the [STL and matching settings](#bosch-ra1181-to-4-inch-hose-downloads).
+- **Make your own** by opening [pipe-adaptor.scad](pipe-adaptor.scad) in OpenSCAD and following [Measure and print](#measure-and-print).
+- **Find a starting size** in the [dimension reference](docs/reference.md), then compare nearby sizes with the [Fit Gauge](#quick-print-sizing-gauge).
 
 ![Default adaptor with a straight sleeve at each end and a tapered transition](docs/adaptor-transparent.png)
 
@@ -35,12 +37,12 @@ With **Inner** fit, Pipe Diameter fixes the adaptor's OD. At the default **Wall 
 - [Download the adaptor STL](https://github.com/ksgolding/pipe-adaptor/raw/5e700ca464e9086aa6e32aba5d22d08b98bae7d0/BOSCH%20Router%20Table%20adaptor.stl) to open directly in your slicer.
 - [Download the OpenSCAD settings (JSON)](https://github.com/ksgolding/pipe-adaptor/raw/5e700ca464e9086aa6e32aba5d22d08b98bae7d0/pipe-adaptor.json) and [matching model (SCAD)](https://github.com/ksgolding/pipe-adaptor/raw/5e700ca464e9086aa6e32aba5d22d08b98bae7d0/pipe-adaptor.scad) to customize the adaptor.
 
-Save `pipe-adaptor.json` and `pipe-adaptor.scad` in the same folder. Open the SCAD file in OpenSCAD and select **New set 1** in the Customizer to load the Bosch settings.
+Save `pipe-adaptor.json` and `pipe-adaptor.scad` in the same folder. Open the SCAD file in OpenSCAD and select **New set 1** in the Customizer. The saved build uses the two Inner fits above, 26 mm of straight engagement at each end, a 3 mm wall and 160 render segments. The model's default Source is different, so check that it shows **Inner 57.75 mm** before exporting.
 
 ## Measure and print
 
 1. Measure the straight part of each connection with calipers in two directions and at several depths. Check how far the adaptor can slide on. Published hose sizes can differ from the cuff you have.
-2. Open the SCAD file and show the Customizer. Set both fits and diameters. Under **Print settings**, set **Source Length** and **Destination Length** to the straight engagement you need. Both default to 26 mm.
+2. Open the SCAD file and show the Customizer. Set both fits and diameters. Under **Print settings**, set **Source Length** and **Destination Length** to the straight engagement you need. Both default to 26 mm. Save your own settings as a new parameter set to keep the Bosch example available.
 3. If you're unsure of a diameter, try the [quick-print sizing gauge](#quick-print-sizing-gauge) first. To check the full engagement depth, choose **Both test pieces** under **Output Mode**. Render with F6 and export as STL. Source is on the left and Destination on the right. You can also print either end alone.
 4. Check the fit beyond the chamfer. If it is too tight, decrease Pipe Diameter for Inner or increase it for Outer. The model adds no clearance. If the fit is loose, adjust in the opposite direction.
 5. Select **Full adaptor**, render and export. The larger printed OD faces down. Source faces down when the ODs match.
@@ -69,7 +71,7 @@ Compare several nearby diameters in one print. Each short ring has its **Pipe Di
 | Gauge Step | 0.25 mm | Difference in diameter between adjacent rings. |
 | Gauge Height | 8 mm | Total ring height, including the lead-in. |
 
-The [saved Bosch example](docs/examples.json) produces **57.25, 57.50, 57.75, 58.00 and 58.25 mm**. If the best fit is at the edge of the range, centre the next print on that size. For a finer comparison, try a **0.10 mm** step.
+The [Bosch RA1181 fit gauge example](#examples) produces **57.25, 57.50, 57.75, 58.00 and 58.25 mm**. If the best fit is at the edge of the range, centre the next print on that size. For a finer comparison, try a **0.10 mm** step.
 
 ## Settings and dimensions
 
@@ -87,7 +89,9 @@ The [saved Bosch example](docs/examples.json) produces **57.25, 57.50, 57.75, 58
 
 ## Examples
 
-These [saved Customizer examples](docs/examples.json) use a 3 mm wall. The dimensions describe the model. Check your own parts before printing.
+To load the [saved Customizer examples](docs/examples.json), copy `pipe-adaptor.scad` and `docs/examples.json` into a separate folder. Rename the copy of `examples.json` to `pipe-adaptor.json`. Open the copied SCAD file and choose **Bosch RA1181 fit gauge** or either adaptor below. This keeps the original Bosch adaptor settings intact.
+
+All three examples use a 3 mm wall. The dimensions below are calculated. Check your own parts before printing.
 
 | 40 mm port to 4-inch hose | Two ports with outside diameters of 32 and 50 mm |
 | --- | --- |
@@ -98,7 +102,7 @@ These [saved Customizer examples](docs/examples.json) use a 3 mm wall. The dimen
 
 Run `python tests/check_geometry.py --openscad "/path/to/openscad"` with Python 3 and OpenSCAD. The suite checks the Customizer, 60 rendered geometry cases and 36 invalid-input cases. Gauge checks include ring count, diameter, height, lead-in and attached label tabs. Physical fit still needs a print test.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) to share measurements or changes. [Published connection sizes](docs/reference.md) are available for reference only.
+See the [contribution guide](CONTRIBUTING.md) to share a working fit, a measurement report or a model change.
 
 ## License
 

@@ -15,9 +15,10 @@ Record confirmed fits in the README, supporting measurements in `docs/measuremen
 This is an OpenSCAD model for round vacuum/tool adaptors, with independent Source and Destination connections. Each end exposes only Pipe Fit and Pipe Diameter. Source means flow from and Destination means flow to. The larger calculated OD prints at the bottom. Equal ODs put Source at the bottom.
 
 - `pipe-adaptor.scad` defines the Customizer and geometry.
+- `pipe-adaptor.json` contains the Bosch RA1181 adaptor settings under `New set 1`. Preserve this file and `BOSCH Router Table adaptor.stl` when documenting other connections. The README download links pin the STL, JSON and SCAD to the same revision.
 - `tests/check_geometry.py` checks the exported controls and rendered meshes.
 - `README.md` explains measurements and print settings. Keep its dimension guides and case counts current.
-- `docs/render_readme.py` generates `docs/examples.json` and transparent renders. Regenerate them when the examples change.
+- `docs/render_readme.py` generates `docs/examples.json` and transparent renders, including the Bosch Fit Gauge. Regenerate them when the examples change. Keep the gauge example separate from the full adaptor settings.
 - [Reference tables](docs/reference.md) collect published sizes and connection notes. The model takes direct measurements.
 - `docs/measurements/` holds detailed reports and supporting evidence for individual connections.
 
@@ -27,6 +28,7 @@ This is an OpenSCAD model for round vacuum/tool adaptors, with independent Sourc
 - Inner fits inside the mating part. Its ID fixes the adaptor OD. Subtract twice the wall thickness for the adaptor ID.
 - Outer fits around the mating part. Its OD fixes the adaptor ID. Add twice the wall thickness for the adaptor OD.
 - Apply no offsets or nominal size substitutions. Keep Source Length and Destination Length under Print settings.
+- Fit Gauge uses the selected end's Pipe Diameter as the centre. The five default rings span that diameter minus 0.5 mm to plus 0.5 mm in 0.25 mm steps. Check the size table in `docs/reference.md` when adding a diameter. The label gives adaptor OD for Inner and ID for Outer.
 - Wall thickness is radial throughout, including the taper, and defaults to 3 mm. Straight engagement excludes the added 45-degree lead-in on both edges. Lead-in must be less than half the wall thickness.
 
 ## Updating confirmed measurements
@@ -56,7 +58,7 @@ Attach measurement evidence to the PR or repository. Keep raw measurements separ
 
 ## Changing the model
 
-Read the SCAD and tests before editing. Keep independent expected dimensions in the tests. Cover both ends, both fits, changes in wall thickness, print orientation and test pieces. Preserve invalid-input checks for the supported controls.
+Read the SCAD and tests before editing. Keep independent expected dimensions in the tests. Cover both ends, both fits, changes in wall thickness, print orientation, full-depth test pieces and gauge rings. Preserve invalid-input checks for the supported controls. Keep temporary STLs, test rings and screenshots out of commits unless they are requested deliverables or supporting evidence.
 
 ## Validation and handoff
 

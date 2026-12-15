@@ -1,6 +1,8 @@
 # Dimension reference
 
-Find the exact [vacuum or hose](#vacuum-and-hose-connections) or [tool and adapter](#tool-connections) below. Published sizes can refer to a hose family, an accessory or an inlet. The Customizer uses the diameter you enter.
+Start with [confirmed fits](../README.md#confirmed-measurements). For other connections, look up the exact [vacuum or hose](#vacuum-and-hose-connections) or [tool and adapter](#tool-connections) below. A published size may describe a hose family, an accessory or an inlet. The Customizer uses the diameter you enter.
+
+**Mating ID** and **Mating OD** describe the existing part. An unknown value means the source did not establish that dimension. Leave it unknown until you can measure it. The adaptor's wall thickness only determines the other diameter of the printed sleeve.
 
 ## Fit Gauge starting sizes
 
@@ -13,7 +15,7 @@ For **Inner**, measure the opening the adaptor slides into. For **Outer**, measu
 | 36 | 35.5–36.5 | Festool D36, TS 55 FEQ-F and KAPEX KS 120, Kreg KPTWDV026B |
 | 38.1 (1½ in) | 37.6–38.6 | DEWALT standard miter duct |
 | 47.625 (1⅞ in) | 47.125–48.125 | Generic hose, RYOBI A32VH05, RY40WD01 and PBLCS300, Stanley SL18191P, RIDGID LA2570, DEWALT DXV09P, Milwaukee 0910-20, 0920-20, 2831-20 and sander adapters |
-| 57.75 | 57.25–58.25 | RIDGID LA2520 printed OD target only. Use Inner to reproduce it. Fit remains unconfirmed. |
+| 57.75 | 57.25–58.25 | [Bosch RA1181 dust port](../README.md#confirmed-measurements), confirmed Inner fit. The separate [RIDGID LA2520 report](measurements/ridgid-la2520.md) gives the same adaptor OD with fit unconfirmed. |
 | 63.5 (2½ in) | 63–64 | Generic hose, DEWALT DWE7491RS, Milwaukee 0930-20 and sander adapters |
 | 101.6 (4 in) | 101.1–102.1 | Generic pipe, dust collection hose and RIDGID R4512 chute |
 | 102.26 | 101.76–102.76 | 4-inch Schedule 40 PVC, **Inner**. Rounded from the nominal 102.2604 mm ID. |
@@ -52,7 +54,7 @@ The hose entries refer to hose/accessory families, **not automatically the inlet
 
 ## Tool connections
 
-Published connection sizes may describe compatible hoses rather than a dimensioned port drawing. The alternatives for a tool with two listed sizes are separate starting references, not an assertion that both are outside diameters.
+When a tool lists several sizes, identify the actual port, supplied adapter or step you will use. A compatibility listing alone cannot tell you whether to choose Inner or Outer.
 
 | Connection | Nominal / reference size | Mating ID | Mating OD | What the source establishes |
 | --- | ---: | ---: | ---: | --- |
